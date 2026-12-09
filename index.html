@@ -431,7 +431,7 @@
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
-    .pr-amount i { font-style: normal; font-size: 15px; font-weight: 800; margin-left: 2px; }
+    .pr-amount i { font-style: normal; font-size: 18px; font-weight: 900; margin-left: 2px; vertical-align: baseline; }
     .pr-tag { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-top: 3px; }
 
     .pr-payback {
@@ -2258,11 +2258,12 @@
           ctx.textAlign = "left";
           ctx.fillStyle = "#111827";
           ctx.font = "800 23px 'Pretendard','Malgun Gothic',sans-serif";
-          ctx.fillText(m.name, padX, y + rowH / 2 - (m.mem ? 7 : 0));
+          ctx.fillText(m.name, padX, y + rowH / 2);
           if (m.mem) {
+            var nameW = ctx.measureText(m.name).width;
             ctx.fillStyle = "#94a3b8";
             ctx.font = "700 15px 'Pretendard','Malgun Gothic',sans-serif";
-            ctx.fillText(m.mem, padX, y + rowH / 2 + 15);
+            ctx.fillText(m.mem, padX + nameW + 8, y + rowH / 2 + 1);
           }
 
           SHEET_COLS.forEach(function (c, i) {

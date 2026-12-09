@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>든든통신 12/9 시세표 | 광주휴대폰성지 든든통신</title>
-  <meta name="description" content="광주광역시 광산구 풍영로 43 1층, 광주휴대폰성지 든든통신. 12월 9일 시세표 현금완납가와 SKT·KT·LG U+ 개통 조건(요금제·부가서비스)을 그대로 공개합니다. 연중무휴 10:00~20:00 / 010-3440-1624." />
+  <title>든든통신 시세표 | 광주휴대폰성지 든든통신</title>
+  <meta name="description" content="광주10년원조성지" />
   <meta name="theme-color" content="#0f172a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="든든통신 12월 9일 시세표 · 광주휴대폰성지 든든통신" />
-  <meta property="og:description" content="12/9 시세표 현금완납가 + SKT·KT·LG U+ 개통 조건 그대로. 기종·통신사만 고르면 30초 자동 견적. 광주 광산구 풍영로 43 1층, 연중무휴 10:00~20:00." />
+  <meta property="og:title" content="광주휴대폰성지 든든통신" />
+  <meta property="og:description" content="광주10년원조성지" />
   <meta property="og:locale" content="ko_KR" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%EB%93%A0%3C/text%3E%3C/svg%3E" />
   <style>
@@ -796,6 +796,23 @@
       align-items: center;
       gap: 7px;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cond-badge {
+      margin-left: auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 10.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .cond-list li.cond-hl {
+      color: var(--danger);
+      font-weight: 800;
     }
 
     .carrier-dot {
@@ -1006,19 +1023,294 @@
       font-weight: 800;
       text-decoration: none;
     }
+
+    /* ---------- 관리자 화면 ---------- */
+    .admin-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-link:hover { color: var(--accent-text); border-color: var(--accent); }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(9, 13, 22, 0.68);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .admin-modal.show { display: flex; }
+    body.admin-open { overflow: hidden; }
+
+    .admin-panel {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin: 12px 0 40px;
+      overflow: hidden;
+    }
+    .admin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px;
+      background: #0f172a;
+      color: #fff;
+    }
+    .admin-head b { font-size: 16px; letter-spacing: -0.02em; }
+    .admin-head span { font-size: 11.5px; color: #c7d2fe; display: block; margin-top: 3px; font-weight: 500; }
+    .admin-x {
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .admin-body { padding: 18px; }
+    .admin-login p { font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+    .admin-field { margin-top: 14px; }
+    .admin-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .admin-field input[type="text"],
+    .admin-field input[type="password"],
+    .admin-field input[type="number"],
+    .admin-field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .admin-btn.primary { background: var(--accent); color: #fff; }
+    .admin-btn.ghost { background: var(--surface-2); color: var(--text); }
+    .admin-btn.small { padding: 8px 11px; font-size: 12.5px; border-radius: 9px; }
+    .admin-btn.block { width: 100%; }
+    .admin-status { margin-top: 12px; font-size: 13px; font-weight: 700; min-height: 18px; }
+    .admin-status.err { color: var(--danger); }
+    .admin-status.ok { color: var(--success); }
+    .hide { display: none !important; }
+
+    .admin-sec { margin-top: 22px; }
+    .admin-sec-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .admin-sec-title small { font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+    .admin-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .am-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .am-head { display: flex; gap: 6px; align-items: center; }
+    .am-head input {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      min-width: 0;
+    }
+    .am-name { flex: 1 1 auto; }
+    .am-mem { flex: 0 0 84px; }
+    .am-del {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--danger);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .am-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .am-cell {
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .am-carrier {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .am-cell label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .am-cell input {
+      width: 100%;
+      margin-top: 3px;
+      padding: 8px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .am-hint { margin-top: 8px; font-size: 11px; color: var(--text-sub); line-height: 1.5; }
+
+    .ac-block {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--surface);
+    }
+    .ac-block > summary {
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ac-block > summary::-webkit-details-marker { display: none; }
+    .ac-block > summary::after { content: "▾"; margin-left: auto; color: var(--text-sub); }
+    .ac-block[open] > summary::after { content: "▴"; }
+    .ac-row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .ac-row input[type="text"] {
+      flex: 1 1 140px;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .ac-row input[type="number"] {
+      flex: 0 0 92px;
+      padding: 9px 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .ac-row .ac-num-sm { flex: 0 0 62px; }
+    .ac-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin-right: 2px; }
+    .ac-row .ac-x {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--danger);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ac-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-foot {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      gap: 8px;
+      padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .admin-foot .admin-btn { flex: 1; }
+
+    @media (max-width: 520px) {
+      .am-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .am-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <section class="hero">
       <div class="hero-top">
-        <span class="store-badge live">12.09 시세 반영</span>
+        <span class="store-badge live" id="heroBadge">12.09 시세 반영</span>
         <a class="store-badge verify" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">KAIT 사전승낙 판매점 · 승낙서 확인</a>
         <span class="store-badge">연중무휴 10:00~20:00</span>
       </div>
       <h1>광주휴대폰성지 든든통신</h1>
       <p class="hero-copy">
-        <strong>12월 9일 시세표 그대로.</strong><br />
+        <strong id="heroStrong">12월 9일 시세표 그대로.</strong><br />
         요금제·부가서비스 조건까지 숨김 없이 먼저 알려드립니다.
       </p>
       <div class="hero-meta">
@@ -1027,7 +1319,7 @@
         <span class="meta-pill gift">🎁 네이버·당근 리뷰 작성 시 기본케이스·필름·충전기 무료</span>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널 상담</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/chat" target="_blank" rel="noopener">💬 카카오채널 상담</a>
         <a class="btn btn-call" href="tel:010-3440-1624">📞 전화 상담</a>
       </div>
     </section>
@@ -1045,10 +1337,10 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">오늘의 시세 · 매일 업데이트</p>
-          <h2 class="section-title">12월 9일 시세표</h2>
+          <h2 class="section-title" id="priceTitle">12월 9일 시세표</h2>
           <p class="section-sub">현금완납가 기준 · 마이너스는 페이백(현금 지급)</p>
         </div>
-        <span class="date-chip">2026.12.09</span>
+        <span class="date-chip" data-date="dot">2026.12.09</span>
       </div>
 
       <div class="tabs">
@@ -1070,7 +1362,7 @@
       <div class="notice-line">✅ 매장 공지 · 기재된 가격 그대로 개통합니다 (방문 시 가격 변동 없음)</div>
 
       <ul class="fine-print">
-        <li>표시 금액은 통신사별 <strong>요금제·부가서비스 유지 조건</strong>을 채웠을 때의 현금완납가입니다.</li>
+        <li>표시 금액은 통신사별 <strong>요금제·부가서비스 유지 조건</strong>을 채웠을 때의 현금완납가이며 <strong>공시지원금 기준</strong>입니다.</li>
         <li>마이너스 금액은 <strong>페이백</strong> — 기기값 0원에 표시 금액을 현금으로 받는 조건입니다.</li>
         <li>요금제·부가서비스 요금은 별도 청구되며, 시세는 <strong>매일 바뀝니다</strong>.</li>
         <li>표에 없는 기종·조합은 카카오채널로 문의하시면 당일 조건을 확인해 드립니다.</li>
@@ -1081,7 +1373,7 @@
           <b>내일 시세표도 카카오채널에서</b>
           <span>채널 추가하면 매일 새 시세·특가를 바로 받아보세요</span>
         </div>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">채널 추가</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX" target="_blank" rel="noopener">채널 추가</a>
       </div>
     </section>
 
@@ -1092,7 +1384,7 @@
           <h2 class="section-title">전 통신사 한눈에</h2>
           <p class="section-sub">SKT·KT·LG U+ 번이/기변을 한 표로 정리했습니다. 이미지로 저장해 카톡·당근에 그대로 올리셔도 됩니다.</p>
         </div>
-        <span class="date-chip">2026.12.09</span>
+        <span class="date-chip" data-date="dot">2026.12.09</span>
       </div>
 
       <div class="sheet-wrap">
@@ -1112,7 +1404,7 @@
       </details>
 
       <p class="fine-print">
-        · 이미지의 금액은 12/9 시세표 현금완납가(만원)이고, 마이너스는 페이백(기기값 0원 + 현금 지급)입니다.<br />
+        <span id="sheetFine">· 이미지의 금액은 12/9 시세표 현금완납가(만원)이고, 마이너스는 페이백(기기값 0원 + 현금 지급)입니다.</span><br />
         · 요금제·부가서비스 유지 조건은 아래 '개통 조건'에서 확인하세요.
       </p>
     </section>
@@ -1122,7 +1414,7 @@
         <div>
           <p class="eyebrow">방문 예약 · 재고·색상 미리 확인</p>
           <h2 class="section-title">방문 예약 신청</h2>
-          <p class="section-sub">기종·희망 색상·방문 시간을 적어 주시면 매장에서 미리 준비해 두고, 문자로 바로 보내실 수 있게 정리해 드립니다.</p>
+          <p class="section-sub">오늘(당일) 방문 예약만 받습니다. 기종·희망 색상·방문 시간을 적어 주시면 매장에서 미리 준비해 두고, 문자로 바로 보내실 수 있게 정리해 드립니다.</p>
         </div>
       </div>
 
@@ -1164,14 +1456,10 @@
             <option value="기기변경">기기변경 (기변)</option>
           </select>
         </div>
-        <div class="field">
-          <label for="leadDate">방문 희망 날짜</label>
-          <input id="leadDate" type="date" />
-        </div>
-        <div class="field">
-          <label for="leadTime">방문 희망 시간</label>
+        <div class="field field-full">
+          <label for="leadTime">방문 희망 시간 (오늘 당일)</label>
           <select id="leadTime"></select>
-          <p class="field-hint">연중무휴 10:00~20:00 · 비워 두셔도 됩니다.</p>
+          <p class="field-hint">오늘(당일) 방문 예약만 받습니다 · 10:00~19:30 · 연중무휴</p>
         </div>
         <div class="field">
           <label for="leadVisit">방문 방식</label>
@@ -1197,7 +1485,7 @@
         <div class="result-actions">
           <a class="btn btn-primary btn-block" id="smsBtn" href="sms:010-3440-1624">💬 문자로 보내기</a>
           <a class="btn btn-success btn-block" id="telBtn" href="tel:010-3440-1624">📞 전화 걸기</a>
-          <a class="btn btn-kakao btn-block result-wide" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널로 상담</a>
+          <a class="btn btn-kakao btn-block result-wide" href="https://pf.kakao.com/_RWkAX/chat" target="_blank" rel="noopener">💬 카카오채널로 상담</a>
           <button type="button" class="btn btn-secondary btn-block result-wide" id="copyBtn">내용 복사하기</button>
         </div>
       </div>
@@ -1210,14 +1498,14 @@
           <h2 class="section-title">30초 자동 견적</h2>
           <p class="section-sub">오늘 시세의 현금완납가와 개통 조건을 한 번에 정리해 드립니다.</p>
         </div>
-        <span class="date-chip">12/9 시세</span>
+        <span class="date-chip" data-date="short">12/9 시세</span>
       </div>
 
       <div class="chat-shell">
         <div class="chat-head">
           <span class="chat-avatar">든</span>
           <div>
-            <div class="chat-name">든든통신 자동 견적봇 <span class="chat-live">12/9 시세 적용</span></div>
+            <div class="chat-name">든든통신 자동 견적봇 <span class="chat-live" id="chatLive">12/9 시세 적용</span></div>
             <div class="chat-sub">연중무휴 10:00~20:00 · 실제 상담 010-3440-1624</div>
           </div>
         </div>
@@ -1232,7 +1520,7 @@
           <div class="chat-faq-chips" id="chatFaq"></div>
         </div>
       </div>
-      <p class="chat-note">※ 12월 9일 시세표와 통신사 공지를 그대로 정리한 자동 안내입니다. 실제 개통 가능 여부·재고·추가금은 매장 확인이 필요합니다.</p>
+      <p class="chat-note" id="chatNote">※ 12월 9일 시세표와 통신사 공지를 그대로 정리한 자동 안내입니다. 실제 개통 가능 여부·재고·추가금은 매장 확인이 필요합니다.</p>
     </section>
 
     <section class="section" id="cond">
@@ -1240,13 +1528,14 @@
         <div>
           <p class="eyebrow">가격의 전제 조건</p>
           <h2 class="section-title">통신사별 개통 조건</h2>
-          <p class="section-sub">12/9 시세표에 적힌 조건 그대로입니다. 이 조건을 채워야 위 가격으로 개통됩니다.</p>
+          <p class="section-sub" id="condSub">12/9 시세표에 적힌 조건 그대로입니다. 공시지원금 기준이며, 이 조건을 채워야 위 가격으로 개통됩니다.</p>
         </div>
       </div>
 
       <div class="cond-grid" id="condGrid"></div>
 
       <div class="cond-note">
+        <b>모든 시세·요금제·부가서비스 조건은 공시지원금 기준입니다.</b><br />
         요금제와 부가서비스 요금은 기기값과 별도로 청구됩니다. 유지 기간이 지나면 해지·변경할 수 있고, 해지 시 남은 기간 요금이 청구될 수 있습니다.
         통신사별 공통지원금·요금제·부가서비스·제휴카드 상세는
         <a href="https://pf.kakao.com/_RWkAX/112582522" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:800;">카카오채널 안내 페이지</a>에서 확인하실 수 있습니다.
@@ -1283,7 +1572,7 @@
         </div>
         <div class="info-row">
           <span class="info-k">카카오채널</span>
-          <span class="info-v"><a href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">매일 시세표 · 상담</a></span>
+          <span class="info-v"><a href="https://pf.kakao.com/_RWkAX" target="_blank" rel="noopener">카카오채널 · 상담</a></span>
         </div>
         <div class="info-row">
           <span class="info-k">공통지원금·제휴카드</span>
@@ -1303,14 +1592,87 @@
     <p class="footer-note">
       광주휴대폰성지 든든통신 · 광주광역시 광산구 풍영로 43 1층 · 010-3440-1624<br />
       <a class="footer-verify" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">✅ 사전승낙서(KAIT) 원본 확인하기</a><br />
-      표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.
+      <span id="footerDate">표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.</span><br />
+      <button type="button" class="admin-link" id="adminOpen">🔐 관리자</button>
     </p>
   </div>
 
   <div class="bottom-bar">
-    <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카톡 상담</a>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
     <a class="btn btn-secondary" href="sms:010-3440-1624">✉️ 문자</a>
     <a class="btn btn-primary" href="tel:010-3440-1624">📞 전화</a>
+  </div>
+
+  <!-- 🔐 관리자 화면 (푸터의 '관리자' 버튼 또는 #admin 주소로 열림) -->
+  <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <div>
+          <b id="adminTitle">🔐 든든통신 관리자</b>
+          <span>시세표·개통 조건을 고치고 저장하면 방문객 화면에 바로 반영됩니다.</span>
+        </div>
+        <button type="button" class="admin-x" id="adminClose" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="admin-body">
+        <div class="admin-login" id="adminLogin">
+          <p>
+            관리자 비밀번호를 입력해 주세요.<br />
+            처음 비밀번호는 <b>1624</b> 입니다. (아래 화면에서 바꿀 수 있어요)
+          </p>
+          <div class="admin-field">
+            <label for="adminPw">비밀번호</label>
+            <input id="adminPw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" />
+          </div>
+          <div style="margin-top:14px;">
+            <button type="button" class="admin-btn primary block" id="adminLoginBtn">들어가기</button>
+          </div>
+          <div class="admin-status" id="adminStatus"></div>
+        </div>
+
+        <div id="adminEditor" class="hide">
+          <div class="admin-sec">
+            <div class="admin-sec-title">1. 시세 기준일 <small>예: 2026.12.10</small></div>
+            <div class="admin-field">
+              <input id="adminDate" type="text" inputmode="numeric" placeholder="2026.12.09" />
+            </div>
+          </div>
+
+          <div class="admin-sec">
+            <div class="admin-sec-title">
+              <span>2. 기종별 가격 <small>만원 단위 · 마이너스는 페이백</small></span>
+              <button type="button" class="admin-btn ghost small" id="adminAddModel">+ 기종 추가</button>
+            </div>
+            <div class="admin-note">
+              숫자만 넣으면 그 금액으로 개통됩니다. <b>-17</b> = 페이백 17만원, <b>소진</b> = 재고 소진, <b>비우면</b> 표에 ‘문의’로 나옵니다.
+            </div>
+            <div id="adminModels"></div>
+          </div>
+
+          <div class="admin-sec">
+            <div class="admin-sec-title">3. 통신사별 개통 조건 <small>공시지원금 기준</small></div>
+            <div id="adminConditions"></div>
+          </div>
+
+          <div class="admin-sec">
+            <div class="admin-sec-title">4. 관리자 비밀번호 변경 <small>바꾸지 않으려면 비워 두세요</small></div>
+            <div class="admin-field">
+              <input id="adminNewPw" type="password" autocomplete="new-password" placeholder="새 비밀번호 (4자 이상)" />
+            </div>
+          </div>
+
+          <div class="admin-status" id="adminSaveStatus"></div>
+          <p class="am-hint" style="margin-top:10px;">
+            저장하면 지금 보고 있는 화면과 모든 방문객 화면에 바로 적용됩니다. 잘못 넣었을 때는 다시 고쳐서 저장하면 됩니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="admin-foot" id="adminFoot">
+        <button type="button" class="admin-btn ghost" id="adminCancel">닫기</button>
+        <button type="button" class="admin-btn primary" id="adminSave">저장하고 바로 반영</button>
+      </div>
+    </div>
   </div>
 
   <script type="application/ld+json">
@@ -1344,88 +1706,242 @@
       "use strict";
 
       var TEL = "010-3440-1624";
-      var KAKAO_PRICE = "https://pf.kakao.com/_RWkAX/112226066";
+      var KAKAO_CHAT = "https://pf.kakao.com/_RWkAX/chat";
+      var KAKAO_FRIEND = "https://pf.kakao.com/_RWkAX";
       var KAKAO_INFO = "https://pf.kakao.com/_RWkAX/112582522";
-      var TABLE_DATE = "2026.12.09";
+      var KAKAO_PRICE = KAKAO_CHAT;
+      /* 관리자 화면에서 저장한 시세표를 읽고 쓰는 구글 앱스 스크립트 웹 앱 */
+      var API_URL = "https://script.google.com/macros/s/AKfycbysfVSTwtBsY8782t0ruxdk6KZPZMSfNO-NDftiuTbh30c8NXUW64r9ddT8CaMVB9wf/exec";
 
-      var MODELS = [
-        { id: "s26", name: "갤럭시 S26", mem: "256GB", keys: ["갤럭시s26", "s26"] },
-        { id: "s26p", name: "갤럭시 S26+", mem: "256GB", keys: ["갤럭시s26+", "s26+", "s26플러스", "s26plus"] },
-        { id: "s26u", name: "갤럭시 S26 울트라", mem: "256GB", keys: ["갤럭시s26울트라", "s26울트라", "s26u", "s26ultra"] },
-        { id: "flip8", name: "갤럭시 Z 플립8", mem: "", keys: ["갤럭시z플립8", "플립8", "z플립8", "플립"] },
-        { id: "fold8w", name: "갤럭시 Z 폴드8 와이드", mem: "", keys: ["폴드8와이드", "폴드8w", "z폴드8와이드"] },
-        { id: "fold8u", name: "갤럭시 Z 폴드8 울트라", mem: "", keys: ["폴드8울트라", "폴드8u", "z폴드8울트라"] },
-        { id: "ip17", name: "아이폰 17", mem: "", keys: ["아이폰17", "아17", "iphone17"] },
-        { id: "ip17p", name: "아이폰 17 프로", mem: "", keys: ["아이폰17프로", "아17프로", "아17p", "17프로"] },
-        { id: "ip18p", name: "아이폰 18 프로", mem: "256GB", keys: ["아이폰18프로", "아18프로", "아18pro", "아이폰18pro"] },
-        { id: "ip18pm", name: "아이폰 18 프로 맥스", mem: "256GB", keys: ["아이폰18프로맥스", "아18프로맥스", "아18pm", "프로맥스", "아이폰18pm"] }
-      ];
-
-      /* 단위: 만원. 음수 = 페이백, "soldout" = 재고 소진, null = 표에 없음 */
-      var PRICES = {
-        s26:    { SKT: { mv: -17, ch: 0 },            KT: { mv: -25, ch: -8 },   LG: { mv: -37, ch: -19 } },
-        s26p:   { SKT: { mv: "soldout", ch: "soldout" }, KT: { mv: 13, ch: 33 }, LG: { mv: -14, ch: 15 } },
-        s26u:   { SKT: { mv: 38, ch: 56 },            KT: { mv: 37, ch: 57 },    LG: { mv: 17, ch: 48 } },
-        flip8:  { SKT: { mv: 33, ch: 50 },            KT: { mv: 39, ch: 41 },    LG: { mv: 20, ch: 24 } },
-        fold8w: { SKT: { mv: 91, ch: 84 },            KT: { mv: 75, ch: 94 },    LG: { mv: 82, ch: 74 } },
-        fold8u: { SKT: { mv: 122, ch: 139 },          KT: { mv: 128, ch: 130 },  LG: { mv: 109, ch: 113 } },
-        ip17:   { SKT: { mv: 45, ch: 38 },            KT: { mv: 19, ch: 37 },    LG: { mv: 22, ch: 55 } },
-        ip17p:  { SKT: { mv: null, ch: null },        KT: { mv: 45, ch: 58 },    LG: { mv: null, ch: null } },
-        ip18p:  { SKT: { mv: 75, ch: 100 },           KT: { mv: 63, ch: 84 },    LG: { mv: 58, ch: 88 } },
-        ip18pm: { SKT: { mv: 166, ch: 172 },          KT: { mv: 111, ch: 132 },  LG: { mv: 104, ch: 134 } }
-      };
-
-      var CARRIERS = ["SKT", "KT", "LG"];
-
-      var CONDITIONS = {
-        SKT: {
-          key: "SKT",
-          tone: "skt",
-          plan: { label: "우주패스 109,000원", price: 109000, months: 6 },
-          addons: [
-            { name: "마이스마트콜3", price: 3500, months: 2 },
-            { name: "휴대폰 파손보험", price: null, months: 2, priceNote: "기종별 상이" },
-            { name: "우주패스", price: 0, months: 4 }
-          ],
-          extras: [
-            "만 14세 미만 · 60세 이상 · 우주패스 기가입자 등 가입 불가 시 2만원 추가",
-            "만 14세 미만 · 69세 이상은 마이스마트콜 가입 불가(컬러링·콜키퍼 가입자 포함) → 마스콜 기가입자나 가입 불가 시 4만원 추가"
-          ],
-          extraShort: ["우주패스 가입 불가 시 +2만원", "마스콜 가입 불가 시 +4만원"]
+      /* ---------- 기본값: 2026.12.09 실제 시세표 (서버에 저장된 값이 없을 때) ---------- */
+      var DEFAULT_DATA = {
+        date: "2026.12.09",
+        models: [
+          { id: "s26", name: "갤럭시 S26", mem: "256GB", keys: ["갤럭시s26", "s26"] },
+          { id: "s26p", name: "갤럭시 S26+", mem: "256GB", keys: ["갤럭시s26+", "s26+", "s26플러스", "s26plus"] },
+          { id: "s26u", name: "갤럭시 S26 울트라", mem: "256GB", keys: ["갤럭시s26울트라", "s26울트라", "s26u", "s26ultra"] },
+          { id: "flip8", name: "갤럭시 Z 플립8", mem: "", keys: ["갤럭시z플립8", "플립8", "z플립8", "플립"] },
+          { id: "fold8w", name: "갤럭시 Z 폴드8 와이드", mem: "", keys: ["폴드8와이드", "폴드8w", "z폴드8와이드"] },
+          { id: "fold8u", name: "갤럭시 Z 폴드8 울트라", mem: "", keys: ["폴드8울트라", "폴드8u", "z폴드8울트라"] },
+          { id: "ip17", name: "아이폰 17", mem: "", keys: ["아이폰17", "아17", "iphone17"] },
+          { id: "ip17p", name: "아이폰 17 프로", mem: "", keys: ["아이폰17프로", "아17프로", "아17p", "17프로"] },
+          { id: "ip18p", name: "아이폰 18 프로", mem: "256GB", keys: ["아이폰18프로", "아18프로", "아18pro", "아이폰18pro"] },
+          { id: "ip18pm", name: "아이폰 18 프로 맥스", mem: "256GB", keys: ["아이폰18프로맥스", "아18프로맥스", "아18pm", "프로맥스", "아이폰18pm"] }
+        ],
+        /* 단위: 만원. 음수 = 페이백, "soldout" = 재고 소진, null = 표에 없음 */
+        prices: {
+          s26:    { SKT: { mv: -17, ch: 0 },            KT: { mv: -25, ch: -8 },   LG: { mv: -37, ch: -19 } },
+          s26p:   { SKT: { mv: "soldout", ch: "soldout" }, KT: { mv: 13, ch: 33 }, LG: { mv: -14, ch: 15 } },
+          s26u:   { SKT: { mv: 38, ch: 56 },            KT: { mv: 37, ch: 57 },    LG: { mv: 17, ch: 48 } },
+          flip8:  { SKT: { mv: 33, ch: 50 },            KT: { mv: 39, ch: 41 },    LG: { mv: 20, ch: 24 } },
+          fold8w: { SKT: { mv: 91, ch: 84 },            KT: { mv: 75, ch: 94 },    LG: { mv: 82, ch: 74 } },
+          fold8u: { SKT: { mv: 122, ch: 139 },          KT: { mv: 128, ch: 130 },  LG: { mv: 109, ch: 113 } },
+          ip17:   { SKT: { mv: 45, ch: 38 },            KT: { mv: 19, ch: 37 },    LG: { mv: 22, ch: 55 } },
+          ip17p:  { SKT: { mv: null, ch: null },        KT: { mv: 45, ch: 58 },    LG: { mv: null, ch: null } },
+          ip18p:  { SKT: { mv: 75, ch: 100 },           KT: { mv: 63, ch: 84 },    LG: { mv: 58, ch: 88 } },
+          ip18pm: { SKT: { mv: 166, ch: 172 },          KT: { mv: 111, ch: 132 },  LG: { mv: 104, ch: 134 } }
         },
-        KT: {
-          key: "KT",
-          tone: "kt",
-          plan: { label: "유튜브 요금제", price: { mv: 120000, ch: 110000 }, months: 6 },
-          addons: [
-            { name: "휴대폰 파손보험", price: null, months: 4, priceNote: "기종별 상이" },
-            { name: "필수팩", price: 9900, months: 4 },
-            { name: "티빙구독", price: 9500, months: 4 }
-          ],
-          extras: [
-            "미성년자 개통 건은 기기값 2만원 추가",
-            "카드 자동이체 2개월 조건 · 카드 미발급 시 4만원 추가"
-          ],
-          extraShort: ["미성년자 +2만원", "카드 미발급 시 +4만원"]
-        },
-        LG: {
-          key: "LG U+",
-          tone: "lg",
-          plan: { label: "티빙 115,000원", price: 115000, months: 6 },
-          addons: [
-            { name: "브이컬 음악감상+벨링콘텐츠팩", price: 15400, months: 3 },
-            { name: "교보문고 sam+구글원", price: 16500, months: 3 },
-            { name: "폰교체패스", price: null, months: 3, priceNote: "기종별 금액 상이" }
-          ],
-          extras: [
-            "만 14세 미만은 교보문고 sam+구글원 가입 불가 시 5만원 추가"
-          ],
-          extraShort: ["교보문고 sam+구글원 불가 시 +5만원"]
+        conditions: {
+          SKT: {
+            key: "SKT",
+            tone: "skt",
+            plan: { label: "우주패스 109,000원", price: 109000, months: 6 },
+            addons: [
+              { name: "마이스마트콜3", price: 3500, months: 2 },
+              { name: "휴대폰 파손보험", price: null, months: 2, priceNote: "기종별 상이" },
+              { name: "우주패스", price: 0, months: 4 }
+            ],
+            extras: [
+              "만 14세 미만 · 60세 이상 · 우주패스 기가입자 등 가입 불가 시 2만원 추가",
+              "만 14세 미만 · 69세 이상은 마이스마트콜 가입 불가(컬러링·콜키퍼 가입자 포함) → 마스콜 기가입자나 가입 불가 시 4만원 추가"
+            ],
+            extraShort: ["우주패스 가입 불가 시 +2만원", "마스콜 가입 불가 시 +4만원"]
+          },
+          KT: {
+            key: "KT",
+            tone: "kt",
+            plan: { label: "유튜브 요금제", price: { mv: 120000, ch: 110000 }, months: 6 },
+            addons: [
+              { name: "휴대폰 파손보험", price: null, months: 4, priceNote: "기종별 상이" },
+              { name: "필수팩", price: 9900, months: 4 },
+              { name: "티빙구독", price: 9500, months: 4 }
+            ],
+            extras: [
+              "미성년자 개통 건은 기기값 2만원 추가",
+              "카드 자동이체 2개월 등록 조건 (카드 미발급 시 4만원 추가)"
+            ],
+            extraShort: ["미성년자 +2만원", "카드 자동이체 2개월 등록 필수 · 미발급 시 +4만원"]
+          },
+          LG: {
+            key: "LG U+",
+            tone: "lg",
+            plan: { label: "티빙 115,000원", price: 115000, months: 6 },
+            addons: [
+              { name: "브이컬 음악감상+벨링콘텐츠팩", price: 15400, months: 3 },
+              { name: "교보문고 sam+구글원", price: 16500, months: 3 },
+              { name: "폰교체패스", price: null, months: 3, priceNote: "기종별 금액 상이" }
+            ],
+            extras: [
+              "만 14세 미만은 교보문고 sam+구글원 가입 불가 시 5만원 추가"
+            ],
+            extraShort: ["교보문고 sam+구글원 불가 시 +5만원"]
+          }
         }
       };
 
+      var MODELS = [];
+      var PRICES = {};
+      var CONDITIONS = {};
+      var CARRIERS = ["SKT", "KT", "LG"];
       var TYPE_KEYS = { "번호이동": "mv", "기기변경": "ch" };
       var TYPE_SHORT = { "번호이동": "번이", "기기변경": "기변" };
+
+      /* ---------- 시세 기준일 표기 ---------- */
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function dateLabels(s) {
+        var m = String(s || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+        var y = 2026, mo = 12, d = 9;
+        if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+        return {
+          dot: y + "." + pad2(mo) + "." + pad2(d),
+          long: mo + "월 " + d + "일",
+          short: mo + "/" + d,
+          mmdd: pad2(mo) + "." + pad2(d),
+          iso: y + "-" + pad2(mo) + "-" + pad2(d),
+          full: y + "년 " + mo + "월 " + d + "일"
+        };
+      }
+      var TABLE_DATE = DEFAULT_DATA.date;
+      var LABEL = dateLabels(TABLE_DATE);
+
+      function normalizePrice(v) {
+        if (v === "soldout" || v === null || v === undefined) return v === "soldout" ? "soldout" : null;
+        var n = Number(v);
+        return isFinite(n) ? n : null;
+      }
+
+      function normalizeData(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        if (!Array.isArray(raw.models) || !raw.models.length) return null;
+        if (!raw.prices || typeof raw.prices !== "object") return null;
+        if (!raw.conditions || typeof raw.conditions !== "object") return null;
+        var out = { date: String(raw.date || DEFAULT_DATA.date), models: [], prices: {}, conditions: {}, updatedAt: raw.updatedAt || "" };
+        raw.models.forEach(function (m) {
+          if (!m || !m.name) return;
+          var name = String(m.name).trim();
+          if (!name) return;
+          var keys = (Array.isArray(m.keys) && m.keys.length) ? m.keys.map(String) : [name.replace(/\s+/g, "").toLowerCase()];
+          out.models.push({ id: String(m.id || name.replace(/\s+/g, "")), name: name, mem: String(m.mem || ""), keys: keys });
+        });
+        if (!out.models.length) return null;
+        out.models.forEach(function (m) {
+          var row = raw.prices[m.id] || {};
+          out.prices[m.id] = {};
+          CARRIERS.forEach(function (c) {
+            var cell = row[c] || {};
+            out.prices[m.id][c] = { mv: normalizePrice(cell.mv), ch: normalizePrice(cell.ch) };
+          });
+        });
+        ["SKT", "KT", "LG"].forEach(function (c) {
+          var src = raw.conditions[c];
+          if (!src) return;
+          var planSrc = src.plan || {};
+          var plan = {
+            label: String(planSrc.label || ""),
+            months: Number(planSrc.months) || 0,
+            price: (planSrc.price && typeof planSrc.price === "object")
+              ? { mv: Number(planSrc.price.mv) || 0, ch: Number(planSrc.price.ch) || 0 }
+              : (Number(planSrc.price) || 0)
+          };
+          var addons = (Array.isArray(src.addons) ? src.addons : []).map(function (a) {
+            return {
+              name: String(a.name || ""),
+              price: (a.price === null || a.price === undefined || a.price === "") ? null : Number(a.price),
+              months: Number(a.months) || 0,
+              priceNote: a.priceNote ? String(a.priceNote) : ""
+            };
+          });
+          out.conditions[c] = {
+            key: String(src.key || c),
+            tone: String(src.tone || c.toLowerCase()),
+            plan: plan,
+            addons: addons,
+            extras: (Array.isArray(src.extras) ? src.extras : []).map(String),
+            extraShort: (Array.isArray(src.extraShort) ? src.extraShort : []).map(String)
+          };
+        });
+        return out;
+      }
+
+      function applyData(raw) {
+        var d = normalizeData(raw);
+        if (!d) return false;
+        MODELS.length = 0;
+        d.models.forEach(function (m) { MODELS.push(m); });
+        Object.keys(PRICES).forEach(function (k) { delete PRICES[k]; });
+        d.models.forEach(function (m) { PRICES[m.id] = d.prices[m.id]; });
+        Object.keys(CONDITIONS).forEach(function (k) { delete CONDITIONS[k]; });
+        ["SKT", "KT", "LG"].forEach(function (c) {
+          if (d.conditions[c]) CONDITIONS[c] = d.conditions[c];
+          else if (DEFAULT_DATA.conditions[c]) CONDITIONS[c] = JSON.parse(JSON.stringify(DEFAULT_DATA.conditions[c]));
+        });
+        TABLE_DATE = d.date || DEFAULT_DATA.date;
+        LABEL = dateLabels(TABLE_DATE);
+        return true;
+      }
+
+      /* ---------- 화면 전체 다시 그리기 ---------- */
+      function setText(id, txt) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      }
+
+      function updateDateText() {
+        setText("heroBadge", LABEL.mmdd + " 시세 반영");
+        setText("heroStrong", LABEL.long + " 시세표 그대로.");
+        setText("priceTitle", LABEL.long + " 시세표");
+        setText("chatLive", LABEL.short + " 시세 적용");
+        setText("chatNote", "※ " + LABEL.long + " 시세표와 통신사 공지를 그대로 정리한 자동 안내입니다. 실제 개통 가능 여부·재고·추가금은 매장 확인이 필요합니다.");
+        setText("condSub", LABEL.short + " 시세표에 적힌 조건 그대로입니다. 공시지원금 기준이며, 이 조건을 채워야 위 가격으로 개통됩니다.");
+        setText("sheetFine", "· 이미지의 금액은 " + LABEL.short + " 시세표 현금완납가(만원)이고, 마이너스는 페이백(기기값 0원 + 현금 지급)입니다.");
+        setText("footerDate", "표시된 시세는 " + LABEL.full + " 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.");
+        document.querySelectorAll('[data-date="dot"]').forEach(function (el) { el.textContent = LABEL.dot; });
+        document.querySelectorAll('[data-date="short"]').forEach(function (el) { el.textContent = LABEL.short + " 시세"; });
+        document.title = "든든통신 " + LABEL.short + " 시세표 | 광주휴대폰성지 든든통신";
+      }
+
+      function renderAll() {
+        updateDateText();
+        renderConditions();
+        renderCondBrief();
+        renderPriceList();
+        renderSheetTable();
+        drawSheet();
+        refreshLeadModels();
+        refreshGreeting();
+      }
+
+      function refreshGreeting() {
+        if (typeof chat === "object" && chat && chat.step === "model" && (!chat.asked || !chat.asked.length)) {
+          var box = document.getElementById("chatLog");
+          if (box) { box.innerHTML = ""; greet(); }
+        }
+      }
+
+      /* ---------- 서버에 저장된 최신 시세 불러오기 ---------- */
+      function loadRemote() {
+        if (!API_URL) return;
+        fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (res && res.ok && res.data && applyData(res.data)) {
+              LAST_SAVED = res.data.updatedAt || "";
+              renderAll();
+            }
+          })
+          .catch(function () { /* 서버가 없으면 내장 12/9 데이터로 동작 */ });
+      }
+      var LAST_SAVED = "";
 
       var state = { carrier: "SKT", type: "번호이동" };
 
@@ -1558,12 +2074,15 @@
             return '<li>' + a.name + ' ' + priceTxt + ' · ' + a.months + '개월</li>';
           });
 
-          var extraItems = c.extras.map(function (t) { return '<li>' + t + '</li>'; });
+          var extraItems = c.extras.map(function (t) {
+            return '<li' + (/자동이체/.test(t) ? ' class="cond-hl"' : '') + '>' + t + '</li>';
+          });
 
           return '<div class="cond-card">' +
             '<div class="cond-card-head">' +
               '<span class="carrier-dot ' + c.tone + '"></span>' +
               '<span class="cond-carrier">' + c.key + '</span>' +
+              '<span class="cond-badge">공시지원금 기준</span>' +
             '</div>' +
             '<div class="cond-label">요금제 유지</div>' +
             '<ul class="cond-list">' + planItems.join("") + '</ul>' +
@@ -1704,14 +2223,14 @@
         var c = CONDITIONS[carrier];
         var q = quoteOf(m.id, carrier, type);
         var pv = priceView(q.raw);
-        var head = c.key + " · " + TYPE_SHORT[type] + " · 12/09 시세";
+        var head = c.key + " · " + TYPE_SHORT[type] + " · " + LABEL.short + " 시세 · 공시지원금";
 
         if (q.raw === "soldout") {
           botSay("오늘 " + c.key + " " + TYPE_SHORT[type] + " " + m.name + "는 재고가 소진됐어요. 다른 통신사나 기종으로 보시면 바로 정리해 드릴게요.");
         } else if (q.raw === null || q.raw === undefined) {
           botSay("오늘 시세표에 " + c.key + " " + TYPE_SHORT[type] + " " + m.name + " 조합은 없어요. 카톡으로 문의 주시면 당일 조건을 확인해 드립니다.");
         } else {
-          botSay("12월 9일 시세 기준으로 정리했습니다.");
+          botSay(LABEL.long + " 시세 기준으로 정리했습니다. (공시지원금 기준)");
         }
 
         var deviceTxt = q.available
@@ -1723,6 +2242,7 @@
             '<div class="quote-head">' + head + '</div>' +
             '<div class="quote-row"><span>기종</span><b>' + m.name + (m.mem ? " " + m.mem : "") + '</b></div>' +
             '<div class="quote-row"><span>기기</span><b>' + deviceTxt + '</b></div>' +
+            '<div class="quote-row"><span>기준</span><b>공시지원금</b></div>' +
             '<div class="quote-row"><span>요금제</span><b>' + q.plan.label + ' · ' + q.plan.months + '개월</b></div>' +
             '<div class="quote-row"><span>부가서비스</span><b>' + c.addons.map(function (a) {
               return a.name + (a.price === null || a.price === undefined ? "(" + (a.priceNote || "금액 상이") + ")" : " " + won(a.price)) + " " + a.months + "개월";
@@ -1755,7 +2275,7 @@
       function explainConditions(carrier, type) {
         var c = CONDITIONS[carrier];
         var plan = planOf(carrier, type);
-        var lines = [c.key + " 개통 조건"];
+        var lines = [c.key + " 개통 조건 (공시지원금 기준)"];
         lines.push("· 요금제: " + plan.label + " " + plan.months + "개월 유지");
         lines.push("· 부가서비스: " + c.addons.map(addonLine).join(" / "));
         lines.push("· 추가금: " + c.extraShort.join(" / "));
@@ -1768,11 +2288,9 @@
           q: "개통 조건이 어떻게 되나요?",
           answer: function () {
             botSay(
-              "통신사마다 조건이 달라요.\n" +
-              "· SKT: 우주패스 109,000원 6개월 + 마이스마트콜3 3,500원(2개월)·파손보험(2개월)·우주패스 0원(4개월)\n" +
-              "· KT: 유튜브 120,000원(번이)/110,000원(기변) 6개월 + 파손보험·필수팩 9,900원·티빙구독 9,500원(4개월)\n" +
-              "· LG U+: 티빙 115,000원 6개월 + 브이컬 15,400원·교보문고 sam+구글원 16,500원·폰교체패스(3개월)\n" +
-              "추가금까지 정리한 표는 위 '개통 조건'에서 보실 수 있어요."
+              "통신사마다 조건이 달라요. (모두 공시지원금 기준)\n" +
+              CARRIERS.map(function (k) { return "· " + conditionSummaryLine(CONDITIONS[k]); }).join("\n") +
+              "\n추가금까지 정리한 표는 위 '개통 조건'에서 보실 수 있어요."
             );
             if (chat.asked.indexOf("개통 조건") === -1) chat.asked.push("개통 조건");
           }
@@ -1820,7 +2338,7 @@
           q: "방문하면 가격이 바뀌나요?",
           answer: function () {
             botSay(
-              "매장 공지에 '기재된 가격으로만 개통, 방문 시 가격 변동 없음'이라고 안내하고 있어요.\n다만 시세는 12월 9일 기준이라 매일 바뀌니, 방문 전에 카톡·전화로 재고와 조건을 한 번 확인해 주세요."
+              "매장 공지에 '기재된 가격으로만 개통, 방문 시 가격 변동 없음'이라고 안내하고 있어요.\n다만 시세는 " + LABEL.long + " 기준이라 매일 바뀌니, 방문 전에 카톡·전화로 재고와 조건을 한 번 확인해 주세요."
             );
             if (chat.asked.indexOf("가격 변동") === -1) chat.asked.push("가격 변동");
           }
@@ -1911,7 +2429,7 @@
             return;
           }
           if (n.indexOf("전화") !== -1 || n.indexOf("번호") !== -1) { botSay("매장 전화는 010-3440-1624입니다. 연중무휴 10:00~20:00 상담 가능해요."); return; }
-          if (n.indexOf("시세") !== -1 || n.indexOf("가격") !== -1) { botSay("12월 9일 시세표는 위 '오늘 시세표'에서 통신사·번이/기변별로 보실 수 있어요. 원하시는 기종을 말씀해 주시면 바로 정리해 드릴게요."); afterPick(); return; }
+          if (n.indexOf("시세") !== -1 || n.indexOf("가격") !== -1) { botSay(LABEL.long + " 시세표는 위 '오늘 시세표'에서 통신사·번이/기변별로 보실 수 있어요. 원하시는 기종을 말씀해 주시면 바로 정리해 드릴게요."); afterPick(); return; }
 
           botSay("말씀을 이해하지 못했어요.\n기종(예: S26U, 플립8, 아18PM)이나 통신사·유형(예: KT 번이)을 아래에서 골라 주세요.");
           afterPick();
@@ -1934,7 +2452,7 @@
       }
 
       function greet() {
-        botSay("안녕하세요, 든든통신 자동 견적봇입니다.\n12월 9일 시세표 그대로, 현금완납가와 개통 조건까지 바로 정리해 드려요.");
+        botSay("안녕하세요, 든든통신 자동 견적봇입니다.\n" + LABEL.long + " 시세표 그대로, 현금완납가(공시지원금 기준)와 개통 조건까지 바로 정리해 드려요.");
         askModel(false);
       }
 
@@ -1969,14 +2487,14 @@
       }
 
       /* ---------- 기종별 공식 출시 색상 ---------- */
-      /* 각 모델의 제조사 공식 출시 색상만 넣었습니다. 괄호 표시는 삼성닷컴·삼성 강남 전용 자급제 색상입니다. */
+      /* 통신사 매장에서 실제 개통 가능한 일반 출시 색상만 넣었습니다. (삼성닷컴 전용 자급제 색상 제외) */
       var MODEL_COLORS = {
-        s26: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
-        s26p: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
-        s26u: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
-        flip8: ["그라파이트", "크림", "핑크", "민트 (삼성닷컴 전용)"],
-        fold8w: ["그라파이트", "크림", "라벤더", "피스타치오 (삼성닷컴 전용)"],
-        fold8u: ["그라파이트", "크림", "바이올렛 쉐도우", "그린 쉐도우 (삼성닷컴 전용)"],
+        s26: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛"],
+        s26p: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛"],
+        s26u: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛"],
+        flip8: ["그라파이트", "크림", "핑크"],
+        fold8w: ["그라파이트", "크림", "라벤더"],
+        fold8u: ["그라파이트", "크림", "바이올렛 쉐도우"],
         ip17: ["블랙", "화이트", "미스트 블루", "세이지", "라벤더"],
         ip17p: ["실버", "딥 블루", "코스믹 오렌지"],
         ip18p: ["블랙", "실버", "글레이셔", "버건디"],
@@ -2027,17 +2545,27 @@
         fillColorSelect(m.id);
       }
 
-      function initLeadModel() {
+      function refreshLeadModels() {
         var sel = document.getElementById("leadModel");
         if (!sel) return;
-        var opts = ['<option value="">기종 선택</option>'];
-        MODELS.forEach(function (m) {
-          opts.push('<option value="' + m.id + '">' + modelLabel(m) + '</option>');
+        var prev = sel.value;
+        var opts = MODELS.map(function (m) {
+          return '<option value="' + m.id + '">' + modelLabel(m) + '</option>';
         });
         opts.push('<option value="etc">기타 / 매장 상담 시 확인</option>');
         sel.innerHTML = opts.join("");
+        var exists = MODELS.some(function (m) { return m.id === prev; });
+        if (prev === "etc" || exists) sel.value = prev;
+        else if (MODELS.length) sel.value = MODELS[0].id;
+        fillColorSelect(sel.value);
+      }
+
+      function initLeadModel() {
+        var sel = document.getElementById("leadModel");
+        if (!sel) return;
+        refreshLeadModels();
         sel.addEventListener("change", function () { fillColorSelect(sel.value); });
-        selectLeadModel("s26u");
+        if (MODELS.some(function (m) { return m.id === "s26u"; })) selectLeadModel("s26u");
       }
 
       function initLeadForm() {
@@ -2060,19 +2588,20 @@
           var carrier = document.getElementById("leadCarrier").value;
           var type = document.getElementById("leadType").value;
           var color = document.getElementById("leadColor").value.trim();
-          var when = formatVisitWhen(document.getElementById("leadDate").value, document.getElementById("leadTime").value);
+          var timeVal = document.getElementById("leadTime").value;
+          var when = timeVal ? "오늘(당일) " + timeVal : "미지정";
           var visit = document.getElementById("leadVisit").value;
           var note = document.getElementById("leadNote").value.trim();
 
           var lines = [
-            "[든든통신 방문 예약 · 12/09 시세]",
+            "[든든통신 방문 예약 · " + LABEL.short + " 시세]",
             "성함: " + name,
             "연락처: " + phone,
             "희망 기종: " + model,
             "희망 통신사: " + (carrier || "상관없음"),
             "가입 유형: " + (type || "상관없음"),
             "희망 색상: " + (color || "미지정"),
-            "방문 희망: " + (when || "미지정"),
+            "방문 희망: " + when,
             "방문 방식: " + visit
           ];
           if (note) lines.push("문의사항: " + note);
@@ -2128,6 +2657,25 @@
         ctx.closePath();
       }
 
+      function shortWon(n) { return Math.round(n).toLocaleString("ko-KR"); }
+
+      function conditionSummaryLine(c) {
+        var name = c.key === "LG" ? "LG U+" : c.key;
+        var plan = (typeof c.plan.price === "number")
+          ? c.plan.label
+          : ("유튜브 " + shortWon(c.plan.price.mv) + "원(번이)/" + shortWon(c.plan.price.ch) + "원(기변)");
+        var adds = c.addons.map(function (a) {
+          return a.name + (a.price === null || a.price === undefined ? "" : " " + shortWon(a.price) + "원") + "(" + a.months + "개월)";
+        }).join("·");
+        return name + " " + plan + " " + c.plan.months + "개월 + " + adds;
+      }
+
+      function sheetConditionLines() {
+        return CARRIERS.map(function (c, i) {
+          return (i === 0 ? "조건 · " : "　　　 ") + conditionSummaryLine(CONDITIONS[c]);
+        });
+      }
+
       function drawSheet() {
         var cv = document.getElementById("sheetCanvas");
         if (!cv || !cv.getContext) return;
@@ -2152,7 +2700,7 @@
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 44px 'Pretendard','Malgun Gothic',sans-serif";
-        ctx.fillText("든든통신 12월 9일 시세표", padX, 62);
+        ctx.fillText("든든통신 " + LABEL.long + " 시세표", padX, 62);
 
         ctx.fillStyle = "#c7d2fe";
         ctx.font = "500 21px 'Pretendard','Malgun Gothic',sans-serif";
@@ -2248,17 +2796,13 @@
         ctx.textAlign = "left";
         ctx.fillStyle = "#334155";
         ctx.font = "700 17px 'Pretendard','Malgun Gothic',sans-serif";
-        [
-          "조건 · SKT 우주패스 109,000원 6개월 + 마이스마트콜3 3,500원(2개월)·파손보험(2개월)·우주패스 0원(4개월)",
-          "　　　 KT 유튜브 120,000원(번이)/110,000원(기변) 6개월 + 파손보험·필수팩 9,900원·티빙구독 9,500원(4개월)",
-          "　　　 LG U+ 티빙 115,000원 6개월 + 브이컬 15,400원·교보문고 sam+구글원 16,500원·폰교체패스(3개월)"
-        ].forEach(function (t, i) {
+        sheetConditionLines().forEach(function (t, i) {
           ctx.fillText(t, padX + 6, boxY + 36 + i * 29);
         });
 
         ctx.fillStyle = "#5b6475";
         ctx.font = "600 15px 'Pretendard','Malgun Gothic',sans-serif";
-        ctx.fillText("요금제·부가서비스 요금은 별도 청구 · 표에 없는 기종·조합은 카톡 문의 · 2026.12.09 기준(매일 변동)", padX + 6, boxY + 36 + 3 * 29);
+        ctx.fillText("요금제·부가서비스 요금은 별도 청구 · 표에 없는 기종·조합은 카톡 문의 · " + LABEL.dot + " 기준(매일 변동)", padX + 6, boxY + 36 + 3 * 29);
 
         ctx.fillStyle = "#1d4ed8";
         ctx.font = "900 17px 'Pretendard','Malgun Gothic',sans-serif";
@@ -2291,7 +2835,7 @@
         var saveBtn = document.getElementById("saveSheet");
         var openLink = document.getElementById("openSheet");
         if (!cv || !saveBtn) return;
-        var fileName = "든든통신_시세표_2026-12-09.png";
+        function sheetFileName() { return "든든통신_시세표_" + LABEL.iso + ".png"; }
 
         function makeBlob(cb) {
           if (cv.toBlob) cv.toBlob(cb, "image/png");
@@ -2313,7 +2857,7 @@
             }
             var a = document.createElement("a");
             a.href = href;
-            a.download = fileName;
+            a.download = sheetFileName();
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -2393,7 +2937,395 @@
         input.value = "";
       });
 
+      /* ---------- 관리자 화면 ---------- */
+      var adminPw = "";
+      var adminDraft = null;
+
+      function escAttr(s) {
+        return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function adminMsg(elId, msg, kind) {
+        var el = $(elId);
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "admin-status" + (kind ? " " + kind : "");
+      }
+
+      function postApi(payload) {
+        return fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        }).then(function (r) { return r.json(); });
+      }
+
+      function openAdminPanel() {
+        var modal = $("adminModal");
+        if (!modal) return;
+        modal.classList.add("show");
+        document.body.classList.add("admin-open");
+        if (adminPw) {
+          $("adminLogin").classList.add("hide");
+          $("adminEditor").classList.remove("hide");
+          $("adminFoot").classList.remove("hide");
+          buildAdminEditor();
+        } else {
+          $("adminLogin").classList.remove("hide");
+          $("adminEditor").classList.add("hide");
+          $("adminFoot").classList.add("hide");
+          $("adminPw").value = "";
+          adminMsg("adminStatus", "");
+          setTimeout(function () { try { $("adminPw").focus(); } catch (e) {} }, 80);
+        }
+      }
+
+      function closeAdminPanel() {
+        var modal = $("adminModal");
+        if (modal) modal.classList.remove("show");
+        document.body.classList.remove("admin-open");
+      }
+
+      function adminLoginSubmit() {
+        var pw = ($("adminPw").value || "").trim();
+        if (!pw) { adminMsg("adminStatus", "비밀번호를 입력해 주세요.", "err"); return; }
+        adminMsg("adminStatus", "확인 중…", "");
+        $("adminLoginBtn").disabled = true;
+        postApi({ password: pw, verify: true }).then(function (res) {
+          $("adminLoginBtn").disabled = false;
+          if (res && res.ok) {
+            adminPw = pw;
+            adminMsg("adminStatus", "");
+            $("adminLogin").classList.add("hide");
+            $("adminEditor").classList.remove("hide");
+            $("adminFoot").classList.remove("hide");
+            buildAdminEditor();
+          } else {
+            adminMsg("adminStatus", (res && res.error) || "비밀번호가 틀렸습니다.", "err");
+          }
+        }).catch(function () {
+          $("adminLoginBtn").disabled = false;
+          adminMsg("adminStatus", "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.", "err");
+        });
+      }
+
+      function priceToInput(v) {
+        if (v === "soldout") return "소진";
+        if (v === null || v === undefined) return "";
+        return String(v);
+      }
+
+      function inputToPrice(s) {
+        var t = String(s == null ? "" : s).trim();
+        if (!t) return null;
+        if (t === "소진" || t.toLowerCase() === "soldout") return "soldout";
+        var n = Number(t.replace(/[^0-9.\-]/g, ""));
+        return isFinite(n) ? n : null;
+      }
+
+      function modelKeys(name) {
+        var base = String(name).replace(/\s+/g, "").toLowerCase();
+        var keys = [base];
+        var short = base.replace(/^갤럭시/, "").replace(/^아이폰/, "");
+        if (short && short.length >= 3 && short !== base && keys.indexOf(short) === -1) keys.push(short);
+        return keys;
+      }
+
+      function currentDataSnapshot() {
+        var prices = {};
+        MODELS.forEach(function (m) {
+          var row = PRICES[m.id] || {};
+          prices[m.id] = {};
+          CARRIERS.forEach(function (c) {
+            var cell = row[c] || {};
+            prices[m.id][c] = { mv: cell.mv === undefined ? null : cell.mv, ch: cell.ch === undefined ? null : cell.ch };
+          });
+        });
+        var conditions = {};
+        CARRIERS.forEach(function (c) {
+          conditions[c] = CONDITIONS[c] ? JSON.parse(JSON.stringify(CONDITIONS[c])) : JSON.parse(JSON.stringify(DEFAULT_DATA.conditions[c]));
+        });
+        return {
+          date: TABLE_DATE,
+          models: MODELS.map(function (m) { return { id: m.id, name: m.name, mem: m.mem, keys: (m.keys || []).slice() }; }),
+          prices: prices,
+          conditions: conditions
+        };
+      }
+
+      function buildAdminEditor() {
+        adminDraft = currentDataSnapshot();
+        $("adminDate").value = adminDraft.date;
+        $("adminNewPw").value = "";
+        adminMsg("adminSaveStatus", "");
+        renderAdminModels();
+        renderAdminConditions();
+      }
+
+      function renderAdminModels() {
+        var wrap = $("adminModels");
+        if (!wrap) return;
+        wrap.innerHTML = adminDraft.models.map(function (m, i) {
+          var row = adminDraft.prices[m.id] || {};
+          var cells = CARRIERS.map(function (c) {
+            var cell = row[c] || {};
+            return '<div class="am-cell">' +
+              '<span class="am-carrier">' + (c === "LG" ? "LG U+" : c) + '</span>' +
+              '<label>번이<input type="text" inputmode="numeric" autocomplete="off" data-carrier="' + c + '" data-key="mv" value="' + escAttr(priceToInput(cell.mv)) + '" placeholder="38 / -17 / 소진" /></label>' +
+              '<label>기변<input type="text" inputmode="numeric" autocomplete="off" data-carrier="' + c + '" data-key="ch" value="' + escAttr(priceToInput(cell.ch)) + '" placeholder="50 / -8 / 소진" /></label>' +
+            '</div>';
+          }).join("");
+          return '<div class="am-card" data-mrow="' + i + '" data-mid="' + escAttr(m.id) + '">' +
+            '<div class="am-head">' +
+              '<input class="am-name" type="text" autocomplete="off" value="' + escAttr(m.name) + '" placeholder="기종명 (예: 갤럭시 S26)" />' +
+              '<input class="am-mem" type="text" autocomplete="off" value="' + escAttr(m.mem || "") + '" placeholder="용량" />' +
+              '<button type="button" class="am-del" data-del="' + i + '">삭제</button>' +
+            '</div>' +
+            '<div class="am-grid">' + cells + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function readModelRows() {
+        var cards = document.querySelectorAll("#adminModels .am-card");
+        var models = [], prices = {};
+        Array.prototype.forEach.call(cards, function (card, idx) {
+          var name = card.querySelector(".am-name").value.trim();
+          if (!name) return;
+          var mem = card.querySelector(".am-mem").value.trim();
+          var id = card.getAttribute("data-mid") || ("m" + Date.now().toString(36) + idx);
+          var row = {};
+          CARRIERS.forEach(function (c) {
+            row[c] = {};
+            ["mv", "ch"].forEach(function (k) {
+              var inp = card.querySelector('input[data-carrier="' + c + '"][data-key="' + k + '"]');
+              row[c][k] = inputToPrice(inp ? inp.value : "");
+            });
+          });
+          var prev = MODELS.filter(function (x) { return x.id === id; })[0];
+          var keys = (prev && prev.name === name && prev.keys && prev.keys.length) ? prev.keys.slice() : modelKeys(name);
+          models.push({ id: id, name: name, mem: mem, keys: keys });
+          prices[id] = row;
+        });
+        return { models: models, prices: prices };
+      }
+
+      function readConditions() {
+        var out = {};
+        CARRIERS.forEach(function (c) {
+          var block = document.querySelector('#adminConditions [data-cond="' + c + '"]');
+          if (!block) return;
+          var labelEl = block.querySelector('[data-plan="label"]');
+          var monthsEl = block.querySelector('[data-plan="months"]');
+          var singleEl = block.querySelector('[data-plan="price"]');
+          var mvEl = block.querySelector('[data-plan="pricemv"]');
+          var chEl = block.querySelector('[data-plan="pricech"]');
+          var planPrice;
+          if (singleEl) planPrice = Number(singleEl.value) || 0;
+          else planPrice = { mv: Number(mvEl.value) || 0, ch: Number(chEl.value) || 0 };
+          var addons = [], extras = [], shorts = [];
+          Array.prototype.forEach.call(block.querySelectorAll(".ac-addon"), function (row) {
+            var nm = row.querySelector('[data-f="name"]').value.trim();
+            if (!nm) return;
+            var pvRaw = row.querySelector('[data-f="price"]').value.trim();
+            var noteEl = row.querySelector('[data-f="note"]');
+            var pr = null;
+            if (pvRaw && pvRaw !== "상이") {
+              var n = Number(pvRaw.replace(/[^0-9\-]/g, ""));
+              pr = isFinite(n) ? n : null;
+            }
+            addons.push({
+              name: nm,
+              price: pr,
+              months: Number(row.querySelector('[data-f="months"]').value) || 0,
+              priceNote: pr === null ? ((noteEl && noteEl.value.trim()) || "금액 상이") : ""
+            });
+          });
+          Array.prototype.forEach.call(block.querySelectorAll(".ac-extra"), function (row) {
+            var full = row.querySelector('[data-f="text"]').value.trim();
+            if (!full) return;
+            extras.push(full);
+            var s = row.querySelector('[data-f="short"]').value.trim();
+            shorts.push(s || full);
+          });
+          out[c] = {
+            key: c === "LG" ? "LG U+" : c,
+            tone: c.toLowerCase(),
+            plan: { label: labelEl.value.trim(), price: planPrice, months: Number(monthsEl.value) || 0 },
+            addons: addons,
+            extras: extras,
+            extraShort: shorts
+          };
+        });
+        return out;
+      }
+
+      function renderAdminConditions() {
+        var wrap = $("adminConditions");
+        if (!wrap) return;
+        wrap.innerHTML = CARRIERS.map(function (c) {
+          var d = adminDraft.conditions[c];
+          var title = c === "LG" ? "LG U+" : c;
+          var priceFields = "";
+          if (typeof d.plan.price === "number") {
+            priceFields =
+              '<div class="ac-row"><span class="ac-lbl">요금제 금액</span>' +
+              '<input type="number" step="1000" data-plan="price" value="' + d.plan.price + '" />' +
+              '</div>';
+          } else {
+            priceFields =
+              '<div class="ac-row"><span class="ac-lbl">번이 금액</span>' +
+              '<input type="number" step="1000" data-plan="pricemv" value="' + d.plan.price.mv + '" />' +
+              '<span class="ac-lbl">기변 금액</span>' +
+              '<input type="number" step="1000" data-plan="pricech" value="' + d.plan.price.ch + '" />' +
+              '</div>';
+          }
+          var addonRows = d.addons.map(function (a, i) {
+            return '<div class="ac-row ac-addon">' +
+              '<input type="text" data-f="name" value="' + escAttr(a.name) + '" placeholder="부가서비스 이름" />' +
+              '<input type="text" data-f="price" value="' + escAttr(a.price === null || a.price === undefined ? "상이" : String(a.price)) + '" placeholder="금액/상이" />' +
+              '<input type="number" class="ac-num-sm" data-f="months" value="' + (a.months || 0) + '" placeholder="개월" />' +
+              '<input type="text" data-f="note" value="' + escAttr(a.priceNote || "") + '" placeholder="비고" style="flex:0 0 90px;" />' +
+              '<button type="button" class="ac-x" data-del-addon="' + i + '" aria-label="삭제">✕</button>' +
+            '</div>';
+          }).join("");
+          var extraRows = d.extras.map(function (t, i) {
+            return '<div class="ac-row ac-extra">' +
+              '<input type="text" data-f="text" value="' + escAttr(t) + '" placeholder="추가금 조건 (전체 문구)" />' +
+              '<input type="text" data-f="short" value="' + escAttr((d.extraShort && d.extraShort[i]) || "") + '" placeholder="짧은 표기" style="flex:0 0 132px;" />' +
+              '<button type="button" class="ac-x" data-del-extra="' + i + '" aria-label="삭제">✕</button>' +
+            '</div>';
+          }).join("");
+          return '<details class="ac-block" data-cond="' + c + '"' + (c === "SKT" ? " open" : "") + '>' +
+            '<summary>' + title + ' 개통 조건</summary>' +
+            '<div class="ac-row"><span class="ac-lbl">요금제 이름</span>' +
+              '<input type="text" data-plan="label" value="' + escAttr(d.plan.label) + '" placeholder="요금제 이름" />' +
+              '<input type="number" class="ac-num-sm" data-plan="months" value="' + (d.plan.months || 0) + '" placeholder="개월" />' +
+            '</div>' +
+            priceFields +
+            '<div class="ac-sub-label" style="margin-top:12px;font-size:11.5px;font-weight:900;color:var(--text-sub);">부가서비스</div>' +
+            addonRows +
+            '<div class="ac-sub-label" style="margin-top:12px;font-size:11.5px;font-weight:900;color:var(--text-sub);">추가금 (해당 시)</div>' +
+            extraRows +
+            '<div class="ac-actions">' +
+              '<button type="button" class="admin-btn ghost small" data-add-addon="' + c + '">+ 부가서비스</button>' +
+              '<button type="button" class="admin-btn ghost small" data-add-extra="' + c + '">+ 추가금</button>' +
+            '</div>' +
+          '</details>';
+        }).join("");
+      }
+
+      function syncAdminDraft() {
+        var m = readModelRows();
+        if (m.models.length) { adminDraft.models = m.models; adminDraft.prices = m.prices; }
+        adminDraft.conditions = readConditions();
+        var dv = ($("adminDate").value || "").trim();
+        if (dv) adminDraft.date = dateLabels(dv).dot;
+      }
+
+      function saveAdmin() {
+        var m = readModelRows();
+        if (!m.models.length) { adminMsg("adminSaveStatus", "기종을 1개 이상 넣어 주세요.", "err"); return; }
+        var newPw = ($("adminNewPw").value || "").trim();
+        if (newPw && newPw.length < 4) { adminMsg("adminSaveStatus", "새 비밀번호는 4자 이상으로 정해 주세요.", "err"); return; }
+        var dateVal = ($("adminDate").value || "").trim();
+        var data = {
+          date: dateLabels(dateVal || TABLE_DATE).dot,
+          models: m.models,
+          prices: m.prices,
+          conditions: readConditions()
+        };
+        var payload = { password: adminPw, data: data };
+        if (newPw) payload.newPassword = newPw;
+        adminMsg("adminSaveStatus", "저장 중…", "");
+        $("adminSave").disabled = true;
+        postApi(payload).then(function (res) {
+          $("adminSave").disabled = false;
+          if (res && res.ok) {
+            if (newPw) adminPw = newPw;
+            LAST_SAVED = res.updatedAt || "";
+            applyData(data);
+            renderAll();
+            buildAdminEditor();
+            adminMsg("adminSaveStatus", "✅ 저장 완료! 방문객 화면에도 바로 반영됐습니다.", "ok");
+          } else {
+            adminMsg("adminSaveStatus", (res && res.error) || "저장하지 못했습니다.", "err");
+          }
+        }).catch(function () {
+          $("adminSave").disabled = false;
+          adminMsg("adminSaveStatus", "서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.", "err");
+        });
+      }
+
+      function initAdmin() {
+        var openBtn = $("adminOpen");
+        if (openBtn) openBtn.addEventListener("click", openAdminPanel);
+        if ($("adminClose")) $("adminClose").addEventListener("click", closeAdminPanel);
+        if ($("adminCancel")) $("adminCancel").addEventListener("click", closeAdminPanel);
+        if ($("adminLoginBtn")) $("adminLoginBtn").addEventListener("click", adminLoginSubmit);
+        if ($("adminPw")) $("adminPw").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); adminLoginSubmit(); } });
+        if ($("adminSave")) $("adminSave").addEventListener("click", saveAdmin);
+        if ($("adminAddModel")) $("adminAddModel").addEventListener("click", function () {
+          syncAdminDraft();
+          var id = "n" + Date.now().toString(36);
+          adminDraft.models.push({ id: id, name: "", mem: "", keys: [] });
+          adminDraft.prices[id] = { SKT: { mv: null, ch: null }, KT: { mv: null, ch: null }, LG: { mv: null, ch: null } };
+          renderAdminModels();
+          var cards = document.querySelectorAll("#adminModels .am-card");
+          var last = cards[cards.length - 1];
+          if (last) { var inp = last.querySelector(".am-name"); if (inp) inp.focus(); }
+        });
+
+        if ($("adminModels")) $("adminModels").addEventListener("click", function (e) {
+          var del = e.target.closest("[data-del]");
+          if (!del) return;
+          var idx = Number(del.getAttribute("data-del"));
+          syncAdminDraft();
+          var removed = adminDraft.models[idx];
+          adminDraft.models.splice(idx, 1);
+          if (removed) delete adminDraft.prices[removed.id];
+          renderAdminModels();
+        });
+
+        if ($("adminConditions")) $("adminConditions").addEventListener("click", function (e) {
+          var addAddon = e.target.closest("[data-add-addon]");
+          var addExtra = e.target.closest("[data-add-extra]");
+          var delAddon = e.target.closest("[data-del-addon]");
+          var delExtra = e.target.closest("[data-del-extra]");
+          if (!addAddon && !addExtra && !delAddon && !delExtra) return;
+          syncAdminDraft();
+          if (addAddon) {
+            var c1 = addAddon.getAttribute("data-add-addon");
+            adminDraft.conditions[c1].addons.push({ name: "", price: null, months: 0, priceNote: "" });
+          } else if (addExtra) {
+            var c2 = addExtra.getAttribute("data-add-extra");
+            adminDraft.conditions[c2].extras.push("");
+            adminDraft.conditions[c2].extraShort.push("");
+          } else if (delAddon) {
+            var c3 = delAddon.closest("[data-cond]").getAttribute("data-cond");
+            adminDraft.conditions[c3].addons.splice(Number(delAddon.getAttribute("data-del-addon")), 1);
+          } else if (delExtra) {
+            var c4 = delExtra.closest("[data-cond]").getAttribute("data-cond");
+            var ei = Number(delExtra.getAttribute("data-del-extra"));
+            adminDraft.conditions[c4].extras.splice(ei, 1);
+            adminDraft.conditions[c4].extraShort.splice(ei, 1);
+          }
+          renderAdminConditions();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeAdminPanel();
+        });
+        if (location.hash === "#admin") openAdminPanel();
+        window.addEventListener("hashchange", function () {
+          if (location.hash === "#admin") openAdminPanel();
+        });
+      }
+
       /* 초기화 */
+      applyData(DEFAULT_DATA);
+      updateDateText();
       renderConditions();
       renderCondBrief();
       renderPriceList();
@@ -2404,6 +3336,8 @@
       initVisitTime();
       renderFaq();
       greet();
+      initAdmin();
+      loadRemote();
     })();
   </script>
 </body>

@@ -832,7 +832,7 @@
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
-    .cmp-device small { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-left: 3px; }
+    .cmp-device small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
     .cmp-device.payback { color: var(--success); }
     .cmp-device.muted { font-size: 16px; color: var(--text-sub); }
 
@@ -984,9 +984,10 @@
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       display: flex;
       gap: 8px;
+      justify-content: center;
       z-index: 20;
     }
-    .bottom-bar .btn { flex: 1; padding: 12px 6px; font-size: 13px; }
+    .bottom-bar .btn { flex: 1 1 0; max-width: 320px; padding: 12px 6px; font-size: 13px; }
     .bottom-bar .btn-kakao { flex: 1.3; }
 
     .footer-note {

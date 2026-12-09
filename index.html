@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>광주휴대폰성지 든든통신 | 광주 광산구 휴대폰 성지 · 연중무휴 10:00~20:00</title>
-  <meta name="description" content="광주광역시 광산구 풍영로 43 1층, 광주휴대폰성지 든든통신. 갤럭시·아이폰 공시지원금과 선택약정 25%를 한눈에 비교하고, 부가서비스 강요 없이 투명하게 개통해 드립니다. 연중무휴 10:00~20:00 / 010-3440-1624." />
+  <title>든든통신 12/9 시세표 | 광주휴대폰성지 든든통신</title>
+  <meta name="description" content="광주광역시 광산구 풍영로 43 1층, 광주휴대폰성지 든든통신. 12월 9일 시세표 현금완납가와 SKT·KT·LG U+ 개통 조건(요금제·부가서비스)을 그대로 공개합니다. 연중무휴 10:00~20:00 / 010-3440-1624." />
   <meta name="theme-color" content="#0f172a" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="광주휴대폰성지 든든통신" />
-  <meta property="og:description" content="광주 광산구 월곡동 휴대폰 성지. 갤럭시 S25 시리즈·아이폰 16 시리즈 당일 개통, 공시지원금/선택약정 25% 비교 상담. 연중무휴 10:00~20:00." />
+  <meta property="og:title" content="든든통신 12월 9일 시세표 · 광주휴대폰성지 든든통신" />
+  <meta property="og:description" content="12/9 시세표 현금완납가 + SKT·KT·LG U+ 개통 조건 그대로. 기종·통신사만 고르면 30초 자동 견적. 광주 광산구 풍영로 43 1층, 연중무휴 10:00~20:00." />
   <meta property="og:locale" content="ko_KR" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3E%EB%93%A0%3C/text%3E%3C/svg%3E" />
   <style>
@@ -28,6 +28,7 @@
       --success-soft: #ecfdf5;
       --warn: #b45309;
       --warn-soft: #fffbeb;
+      --danger: #dc2626;
       --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
       --radius: 16px;
     }
@@ -47,11 +48,14 @@
         --success-soft: rgba(16, 185, 129, 0.15);
         --warn: #fbbf24;
         --warn-soft: rgba(251, 191, 36, 0.12);
+        --danger: #f87171;
         --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
       }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -59,7 +63,7 @@
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      padding-bottom: calc(94px + env(safe-area-inset-bottom));
       word-break: keep-all;
     }
 
@@ -71,80 +75,107 @@
 
     /* 히어로 */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(140deg, #0f172a 0%, #172554 55%, #1e3a8a 100%);
       color: #ffffff;
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 22px 20px 20px;
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero::after {
       content: "";
       position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 180px;
-      height: 180px;
+      right: -50px;
+      top: -60px;
+      width: 200px;
+      height: 200px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.35) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.36) 0%, transparent 70%);
       pointer-events: none;
     }
 
     .hero-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .store-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.13);
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
+      color: #e8eefb;
+    }
+
+    .store-badge.live {
+      background: rgba(16, 185, 129, 0.22);
+      color: #b6f3d8;
+    }
+
+    .store-badge.live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
     }
 
     .hero h1 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
     }
 
-    .hero p {
+    .hero-copy {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.85);
-      margin-bottom: 16px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 14px;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
     }
+
+    .hero-copy strong { color: #ffffff; }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 6px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
     }
 
     .meta-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      color: #dbeafe;
     }
 
     .hero-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .btn {
@@ -165,11 +196,36 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn-kakao { background: var(--kakao); color: var(--kakao-text); }
-    .btn-call { background: rgba(255, 255, 255, 0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-call { background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.26); }
     .btn-primary { background: var(--accent); color: #ffffff; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-success { background: var(--success); color: #ffffff; }
     .btn-block { width: 100%; }
+    .btn-sm { padding: 9px 12px; font-size: 12.5px; border-radius: 10px; }
+
+    /* 바로가기 */
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+      margin-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-nav::-webkit-scrollbar { display: none; }
+    .quick-nav a {
+      flex: 0 0 auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      text-decoration: none;
+    }
+    .quick-nav a:first-child { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
 
     /* 섹션 공통 */
     .section {
@@ -177,72 +233,68 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
+      scroll-margin-top: 12px;
     }
 
     .section-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
     }
 
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+
     .section-title {
-      font-size: 18px;
+      font-size: 18.5px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
 
     .section-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.5;
     }
 
-    /* 안내 박스 */
-    .notice {
-      background: var(--warn-soft);
-      border: 1px solid rgba(180, 83, 9, 0.18);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .notice-title {
-      font-size: 14px;
+    .date-chip {
+      flex: 0 0 auto;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--warn);
-      margin-bottom: 6px;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 6px 11px;
+      white-space: nowrap;
     }
 
-    .notice p {
-      font-size: 13px;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-
-    .notice-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* 탭/토글 */
-    .controls-row {
+    /* 탭 */
+    .tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 1px;
     }
+    .tabs::-webkit-scrollbar { display: none; }
 
     .seg-group {
       display: inline-flex;
       background: var(--surface-2);
       padding: 4px;
       border-radius: 12px;
-      gap: 4px;
-      flex-wrap: wrap;
+      gap: 3px;
     }
 
     .seg-btn {
@@ -251,260 +303,172 @@
       color: var(--text-sub);
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 9px;
       cursor: pointer;
       font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
     }
 
     .seg-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
     }
 
-    /* 기종 그리드 */
-    .phone-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
+    .seg-btn[data-type].active { color: var(--text); }
 
-    @media (min-width: 720px) {
-      .phone-grid { grid-template-columns: 1fr 1fr; }
-      .two-col {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 16px;
-        align-items: start;
-      }
-    }
-
-    .phone-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: var(--surface);
+    /* 조건 요약 */
+    .cond-brief {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .phone-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .phone-name {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .phone-spec {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-top: 2px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      white-space: nowrap;
-    }
-
-    .price-box {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 8px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .cond-brief .cb-k {
+      flex: 0 0 auto;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent-text);
+      background: var(--surface);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+    .cond-brief .cb-v { flex: 1; color: var(--text); font-weight: 600; }
+    .cond-brief a {
+      flex: 0 0 auto;
+      color: var(--accent-text);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 11.5px;
     }
 
-    .price-label {
-      font-size: 12px;
+    /* 시세표 리스트 */
+    .list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
       color: var(--text-sub);
       font-weight: 600;
+      margin-bottom: 7px;
+      padding: 0 2px;
     }
 
-    .price-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
+    .price-list {
+      display: grid;
+      gap: 7px;
     }
 
-    .price-meta {
+    .price-row {
+      width: 100%;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-sub);
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.12s ease, transform 0.12s ease;
     }
+    .price-row:active { transform: scale(0.995); }
+    .price-row:hover { border-color: var(--accent); }
+    .price-row.soldout { background: var(--surface-2); }
+    .price-row.ask { background: var(--surface-2); }
 
-    /* 계산기 */
-    .calc-result {
+    .pr-main { min-width: 0; flex: 1; }
+    .pr-model { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .pr-model em {
+      font-style: normal;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface-2);
+      border-radius: 5px;
+      padding: 2px 5px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .pr-alt { display: block; font-size: 11.5px; color: var(--text-sub); margin-top: 3px; }
+
+    .pr-right { flex: 0 0 auto; text-align: right; }
+    .pr-amount {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .pr-amount i { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 1px; }
+    .pr-tag { display: block; font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin-top: 2px; }
+
+    .price-row.cash .pr-amount { color: var(--text); }
+    .price-row.payback .pr-amount { color: var(--success); }
+    .price-row.payback .pr-tag { color: var(--success); }
+    .price-row.zero .pr-amount { color: var(--accent); }
+    .price-row.soldout .pr-amount { font-size: 15.5px; color: var(--text-sub); }
+    .price-row.ask .pr-amount { font-size: 15.5px; color: var(--text-sub); }
+
+    .fine-print {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .fine-print li { list-style: none; position: relative; padding-left: 10px; margin-bottom: 3px; }
+    .fine-print li::before { content: "·"; position: absolute; left: 0; }
+    .fine-print strong { color: var(--text); }
+
+    .notice-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
       background: var(--success-soft);
       border: 1px solid rgba(5, 150, 105, 0.2);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      line-height: 1.45;
+    }
+
+    /* 카톡 유도 스트립 */
+    .cta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #fffbe6, #fff7cc);
+      border: 1px solid rgba(234, 179, 8, 0.32);
+      border-radius: 13px;
+      padding: 12px 13px;
       margin-top: 12px;
     }
-
-    .calc-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 6px 0;
+    @media (prefers-color-scheme: dark) {
+      .cta-strip { background: rgba(254, 229, 0, 0.1); border-color: rgba(254, 229, 0, 0.3); }
+      .cta-strip b { color: #fde68a; }
+      .cta-strip span { color: #e5e7eb; }
     }
-    .calc-line + .calc-line { border-top: 1px solid rgba(5, 150, 105, 0.16); }
+    .cta-strip b { display: block; font-size: 13px; color: #713f12; }
+    .cta-strip span { display: block; font-size: 11.5px; color: #854d0e; margin-top: 2px; }
+    .cta-strip .btn { flex: 0 0 auto; padding: 10px 13px; font-size: 12.5px; }
 
-    .calc-name { font-size: 13px; font-weight: 700; }
-    .calc-num {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--success);
-      white-space: nowrap;
-    }
-    .calc-num.muted { color: var(--text-sub); font-size: 13px; font-weight: 700; }
-
-    .calc-verdict {
-      margin-top: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--surface);
-      border-radius: 10px;
-      padding: 10px 12px;
-      line-height: 1.45;
-    }
-
-    .calc-note {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 10px;
-      line-height: 1.45;
-    }
-
-    /* 폼 */
-    .form-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
-    }
-
-    .field textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
-
-    .field-hint {
-      font-size: 11.5px;
-      color: var(--text-sub);
-      margin-top: 5px;
-    }
-
-    .result-panel {
-      display: none;
-      margin-top: 14px;
-      border: 1px solid rgba(5, 150, 105, 0.25);
-      background: var(--success-soft);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .result-panel.show { display: block; }
-
-    .result-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--success);
-      margin-bottom: 4px;
-    }
-
-    .result-sub {
-      font-size: 12.5px;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .result-pre {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12.5px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      color: var(--text);
-      font-family: inherit;
-      margin-bottom: 10px;
-      user-select: text;
-    }
-
-    .result-actions {
-      display: grid;
-      gap: 8px;
-    }
-
-    @media (min-width: 480px) {
-      .result-actions { grid-template-columns: 1fr 1fr; }
-      .result-actions .btn-block { width: auto; }
-    }
-
-    /* 매장 정보 */
-    .info-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .info-k { color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
-    .info-v { text-align: right; font-weight: 600; }
-    .info-v a { color: var(--accent); text-decoration: underline; }
-
-    .map-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    /* 1차 자동 상담 챗봇 */
+    /* 챗봇 */
     .chat-shell {
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -545,20 +509,17 @@
 
     .chat-live {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--success);
       background: var(--success-soft);
       padding: 2px 7px;
       border-radius: 999px;
     }
 
-    .chat-sub {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
+    .chat-sub { font-size: 11px; color: var(--text-sub); }
 
     .chat-log {
-      height: 360px;
+      height: 380px;
       overflow-y: auto;
       padding: 14px 12px;
       display: flex;
@@ -571,14 +532,14 @@
     }
 
     @media (max-width: 520px) {
-      .chat-log { height: 320px; }
+      .chat-log { height: 330px; }
     }
 
     .msg { display: flex; }
     .msg.me { justify-content: flex-end; }
 
     .bubble {
-      max-width: 88%;
+      max-width: 90%;
       padding: 10px 12px;
       border-radius: 15px;
       font-size: 13.5px;
@@ -605,7 +566,7 @@
     .quote-card { display: block; white-space: normal; }
 
     .quote-head {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--accent-text);
       background: var(--accent-soft);
@@ -618,29 +579,32 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      padding: 4px 0;
+      padding: 5px 0;
       font-size: 12.5px;
+      line-height: 1.45;
     }
 
     .quote-row + .quote-row { border-top: 1px dashed var(--border); }
-    .quote-row span { color: var(--text-sub); flex-shrink: 0; }
-    .quote-row b { text-align: right; font-weight: 700; }
+    .quote-row > span { color: var(--text-sub); flex-shrink: 0; }
+    .quote-row > b { text-align: right; font-weight: 700; }
+    .quote-row.total > b { color: var(--accent-text); font-size: 14px; }
+    .quote-row.payback > b { color: var(--success); }
 
     .quote-note {
       font-size: 11px;
-      color: var(--warn);
-      background: var(--warn-soft);
+      color: var(--text-sub);
+      background: var(--surface-2);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 7px 9px;
       margin: 8px 0 0;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .quote-cta {
       font-size: 12.5px;
       font-weight: 800;
       color: var(--text);
-      margin: 8px 0 0;
+      margin: 9px 0 0;
     }
 
     .quote-actions {
@@ -651,6 +615,7 @@
 
     @media (min-width: 520px) {
       .quote-actions { grid-template-columns: 1fr 1fr; }
+      .quote-actions .quote-kakao { grid-column: 1 / -1; }
     }
 
     .quote-actions .btn { padding: 10px 8px; font-size: 12.5px; }
@@ -728,7 +693,269 @@
       font-size: 11.5px;
       color: var(--text-sub);
       margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    /* 개통 조건 */
+    .cond-grid { display: grid; gap: 10px; }
+
+    @media (min-width: 760px) {
+      .cond-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .cond-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .cond-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .carrier-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    .carrier-dot.skt { background: #e11d48; }
+    .carrier-dot.kt { background: #0ea5e9; }
+    .carrier-dot.lg { background: #a855f7; }
+
+    .cond-carrier { font-size: 15px; font-weight: 800; }
+
+    .cond-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
+      margin: 10px 0 4px;
+      text-transform: uppercase;
+    }
+    .cond-label:first-of-type { margin-top: 0; }
+
+    .cond-list { list-style: none; display: grid; gap: 4px; }
+    .cond-list li {
+      font-size: 12px;
       line-height: 1.5;
+      color: var(--text);
+      padding-left: 9px;
+      position: relative;
+    }
+    .cond-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-sub);
+    }
+    .cond-list li b { font-weight: 800; }
+    .cond-list li em { font-style: normal; color: var(--text-sub); }
+    .cond-list.extras li::before { background: var(--warn); }
+    .cond-list.extras li { color: var(--text-sub); }
+
+    .cond-foot {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+    }
+    .cond-foot a { color: var(--accent-text); font-weight: 800; text-decoration: none; }
+
+    .cond-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    /* 통신사 비교 */
+    .compare-grid { display: grid; gap: 10px; margin-top: 12px; }
+
+    @media (min-width: 760px) {
+      .compare-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .compare-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .compare-card.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .compare-card.dim { background: var(--surface-2); }
+
+    .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cmp-carrier { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .cmp-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+
+    .cmp-device {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .cmp-device small { font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-left: 3px; }
+    .cmp-device.payback { color: var(--success); }
+    .cmp-device.muted { font-size: 16px; color: var(--text-sub); }
+
+    .cmp-meta { font-size: 11.5px; color: var(--text-sub); line-height: 1.45; }
+
+    .cmp-lines { display: grid; gap: 0; }
+    .cmp-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .cmp-line span { color: var(--text-sub); }
+    .cmp-line b { font-weight: 700; }
+
+    .cmp-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .cmp-total b { font-size: 16px; letter-spacing: -0.02em; }
+    .compare-card.best .cmp-total b { color: var(--accent-text); }
+
+    .cmp-foot { margin-top: auto; }
+    .cmp-foot .btn { width: 100%; }
+    .cmp-note { font-size: 10.5px; color: var(--text-sub); line-height: 1.45; }
+
+    /* 폼 */
+    .form-grid { display: grid; gap: 12px; }
+
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid .field-full { grid-column: 1 / -1; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .field-hint { font-size: 11.5px; color: var(--text-sub); margin-top: 5px; }
+
+    .result-panel {
+      display: none;
+      margin-top: 14px;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      background: var(--success-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .result-panel.show { display: block; }
+
+    .result-title { font-size: 14px; font-weight: 800; color: var(--success); margin-bottom: 4px; }
+    .result-sub { font-size: 12.5px; color: var(--text); margin-bottom: 10px; }
+
+    .result-pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 10px;
+      user-select: text;
+    }
+
+    .result-actions { display: grid; gap: 8px; }
+
+    @media (min-width: 480px) {
+      .result-actions { grid-template-columns: 1fr 1fr; }
+      .result-actions .btn-block { width: auto; }
+      .result-actions .result-wide { grid-column: 1 / -1; }
+    }
+
+    /* 매장 정보 */
+    .info-list { display: grid; gap: 10px; }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .info-k { color: var(--text-sub); font-weight: 600; flex-shrink: 0; }
+    .info-v { text-align: right; font-weight: 600; }
+    .info-v a { color: var(--accent); text-decoration: underline; }
+
+    .rating-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .rating-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .rating-pill b { color: var(--text); }
+
+    .map-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     /* 하단 고정 바 */
@@ -739,12 +966,13 @@
       bottom: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
       display: flex;
-      gap: 10px;
+      gap: 8px;
       z-index: 20;
     }
-    .bottom-bar .btn { flex: 1; }
+    .bottom-bar .btn { flex: 1; padding: 12px 6px; font-size: 13px; }
+    .bottom-bar .btn-kakao { flex: 1.3; }
 
     .footer-note {
       text-align: center;
@@ -759,42 +987,101 @@
   <div class="container">
     <section class="hero">
       <div class="hero-top">
+        <span class="store-badge live">12.09 시세 반영</span>
         <span class="store-badge">사전승낙서 보유 판매점</span>
         <span class="store-badge">연중무휴 10:00~20:00</span>
       </div>
       <h1>광주휴대폰성지 든든통신</h1>
-      <p>부가서비스 강요 없이, 공시지원금과 선택약정 25% 할인을 한눈에 비교하고 투명하게 개통해 드립니다.</p>
+      <p class="hero-copy">
+        <strong>12월 9일 시세표 그대로.</strong><br />
+        요금제·부가서비스 조건까지 숨김 없이 먼저 알려드립니다.
+      </p>
       <div class="hero-meta">
         <span class="meta-pill">광주 광산구 풍영로 43 1층 (월곡동)</span>
-        <span class="meta-pill">무료 데이터 이전</span>
         <span class="meta-pill">당일 개통</span>
+        <span class="meta-pill">데이터 이전 무료</span>
       </div>
       <div class="hero-actions">
-        <button type="button" class="btn btn-kakao" onclick="document.getElementById('consultForm').scrollIntoView({behavior:'smooth'})">💬 1분 상담 신청</button>
-        <a class="btn btn-call" href="tel:010-3440-1624">📞 010-3440-1624</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널 상담</a>
+        <a class="btn btn-call" href="tel:010-3440-1624">📞 전화 상담</a>
       </div>
     </section>
 
-    <section class="section" id="chatbot">
+    <nav class="quick-nav" aria-label="페이지 바로가기">
+      <a href="#price">오늘 시세표</a>
+      <a href="#bot">30초 자동 견적</a>
+      <a href="#cond">개통 조건</a>
+      <a href="#compare">통신사 비교</a>
+      <a href="#consult">상담 신청</a>
+      <a href="#store">매장 안내</a>
+    </nav>
+
+    <section class="section" id="price">
       <div class="section-head">
         <div>
-          <h2 class="section-title">💬 든든통신 1차 자동 상담봇 <span class="tag">시안</span></h2>
-          <p class="section-sub">기종과 통신사만 고르면 예상 조건을 채팅으로 정리해 드립니다. 실제 오늘 단가는 마지막 버튼으로 확정하세요.</p>
+          <p class="eyebrow">오늘의 시세 · 매일 업데이트</p>
+          <h2 class="section-title">12월 9일 시세표</h2>
+          <p class="section-sub">현금완납가 기준 · 마이너스는 페이백(현금 지급)</p>
         </div>
+        <span class="date-chip">2026.12.09</span>
+      </div>
+
+      <div class="tabs">
+        <div class="seg-group" id="carrierTabs" role="tablist" aria-label="통신사 선택">
+          <button type="button" class="seg-btn active" data-carrier="SKT" role="tab" aria-selected="true">SKT</button>
+          <button type="button" class="seg-btn" data-carrier="KT" role="tab" aria-selected="false">KT</button>
+          <button type="button" class="seg-btn" data-carrier="LG" role="tab" aria-selected="false">LG U+</button>
+        </div>
+        <div class="seg-group" id="typeTabs" role="tablist" aria-label="가입 유형 선택">
+          <button type="button" class="seg-btn active" data-type="번호이동" role="tab" aria-selected="true">번이</button>
+          <button type="button" class="seg-btn" data-type="기기변경" role="tab" aria-selected="false">기변</button>
+        </div>
+      </div>
+
+      <div class="cond-brief" id="condBrief"></div>
+      <div class="list-meta" id="listMeta"></div>
+      <div class="price-list" id="priceList"></div>
+
+      <div class="notice-line">✅ 매장 공지 · 기재된 가격 그대로 개통합니다 (방문 시 가격 변동 없음)</div>
+
+      <ul class="fine-print">
+        <li>표시 금액은 통신사별 <strong>요금제·부가서비스 유지 조건</strong>을 채웠을 때의 현금완납가입니다.</li>
+        <li>마이너스 금액은 <strong>페이백</strong> — 기기값 0원에 표시 금액을 현금으로 받는 조건입니다.</li>
+        <li>요금제·부가서비스 요금은 별도 청구되며, 시세는 <strong>매일 바뀝니다</strong>.</li>
+        <li>표에 없는 기종·조합은 카카오채널로 문의하시면 당일 조건을 확인해 드립니다.</li>
+      </ul>
+
+      <div class="cta-strip">
+        <div>
+          <b>내일 시세표도 카카오채널에서</b>
+          <span>채널 추가하면 매일 새 시세·특가를 바로 받아보세요</span>
+        </div>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">채널 추가</a>
+      </div>
+    </section>
+
+    <section class="section" id="bot">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">기종 · 통신사 · 유형 3번 클릭</p>
+          <h2 class="section-title">30초 자동 견적</h2>
+          <p class="section-sub">오늘 시세의 현금완납가와 개통 조건을 한 번에 정리해 드립니다.</p>
+        </div>
+        <span class="date-chip">12/9 시세</span>
       </div>
 
       <div class="chat-shell">
         <div class="chat-head">
           <span class="chat-avatar">든</span>
           <div>
-            <div class="chat-name">든든통신 자동 상담봇 <span class="chat-live">시안 v1</span></div>
+            <div class="chat-name">든든통신 자동 견적봇 <span class="chat-live">12/9 시세 적용</span></div>
             <div class="chat-sub">연중무휴 10:00~20:00 · 실제 상담 010-3440-1624</div>
           </div>
         </div>
-        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="자동 상담 대화"></div>
+        <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="자동 견적 대화"></div>
         <div class="chat-quick" id="chatQuick"></div>
         <form class="chat-input-row" id="chatForm">
-          <input id="chatInput" type="text" placeholder="직접 입력도 됩니다 (예: 갤럭시 S25, KT 번호이동)" autocomplete="off" aria-label="상담 메시지 입력" />
+          <input id="chatInput" type="text" placeholder="직접 입력 (예: S26U KT 번이)" autocomplete="off" aria-label="상담 메시지 입력" />
           <button type="submit" class="btn btn-primary">전송</button>
         </form>
         <div class="chat-faq">
@@ -802,141 +1089,122 @@
           <div class="chat-faq-chips" id="chatFaq"></div>
         </div>
       </div>
-      <p class="chat-note">※ 시안 예시 화면입니다. 채팅에 나오는 금액·조건·답변은 모두 예시이며, 실제 매장 기준으로 바꿔 넣을 수 있습니다.</p>
+      <p class="chat-note">※ 12월 9일 시세표와 통신사 공지를 그대로 정리한 자동 안내입니다. 실제 개통 가능 여부·재고·추가금은 매장 확인이 필요합니다.</p>
     </section>
 
-    <section class="section" id="lineup">
+    <section class="section" id="cond">
       <div class="section-head">
         <div>
-          <h2 class="section-title">취급 기종 라인업</h2>
-          <p class="section-sub">통신사·가입 유형을 고르고, 실제 지원금은 전화·문자로 바로 확인하세요</p>
+          <p class="eyebrow">가격의 전제 조건</p>
+          <h2 class="section-title">통신사별 개통 조건</h2>
+          <p class="section-sub">12/9 시세표에 적힌 조건 그대로입니다. 이 조건을 채워야 위 가격으로 개통됩니다.</p>
         </div>
       </div>
 
-      <div class="notice">
-        <div class="notice-title">오늘의 실제 지원금·할부원금은 매일 달라집니다</div>
-        <p>재고와 통신사 정책에 따라 조건이 바뀌기 때문에, 게시된 숫자 대신 <strong>010-3440-1624</strong>로 전화나 문자를 주시면 오늘 조건을 즉시 안내해 드립니다. 아래에서 원하는 기종과 통신사를 고른 뒤 상담을 신청하셔도 됩니다.</p>
-        <div class="notice-actions">
-          <a class="btn btn-primary" href="tel:010-3440-1624">📞 전화로 조건 확인</a>
-          <a class="btn btn-secondary" href="sms:010-3440-1624?body=%5B%EB%93%A0%EB%93%A0%ED%86%B5%EC%8B%A0%20%EC%8B%9C%EC%84%B8%20%EB%AC%B8%EC%9D%98%5D%0A%ED%9D%AC%EB%A7%9D%20%EA%B8%B0%EC%A2%85%3A%20%0A%ED%9D%AC%EB%A7%9D%20%ED%86%B5%EC%8B%A0%EC%82%AC%3A%20%0A%EA%B0%80%EC%9E%85%20%EC%9C%A0%ED%98%95(%EB%B2%88%ED%98%B8%EC%9D%B4%EB%8F%99%2F%EA%B8%B0%EA%B8%B0%EB%B3%80%EA%B2%BD)%3A%20">💬 문자로 조건 확인</a>
-        </div>
-      </div>
+      <div class="cond-grid" id="condGrid"></div>
 
-      <div class="controls-row">
-        <div class="seg-group" id="carrierTabs" role="tablist" aria-label="통신사 선택">
-          <button type="button" class="seg-btn active" data-carrier="SKT">SKT</button>
-          <button type="button" class="seg-btn" data-carrier="KT">KT</button>
-          <button type="button" class="seg-btn" data-carrier="LG U+">LG U+</button>
-          <button type="button" class="seg-btn" data-carrier="알뜰폰">알뜰폰</button>
-        </div>
-        <div class="seg-group" id="typeTabs" role="tablist" aria-label="가입 유형 선택">
-          <button type="button" class="seg-btn active" data-type="번호이동">번호이동</button>
-          <button type="button" class="seg-btn" data-type="기기변경">기기변경</button>
-          <button type="button" class="seg-btn" data-type="신규가입">신규가입</button>
-        </div>
+      <div class="cond-note">
+        요금제와 부가서비스 요금은 기기값과 별도로 청구됩니다. 유지 기간이 지나면 해지·변경할 수 있고, 해지 시 남은 기간 요금이 청구될 수 있습니다.
+        통신사별 공통지원금·요금제·부가서비스·제휴카드 상세는
+        <a href="https://pf.kakao.com/_RWkAX/112582522" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:800;">카카오채널 안내 페이지</a>에서 확인하실 수 있습니다.
       </div>
-
-      <div class="phone-grid" id="phoneGrid"></div>
     </section>
 
-    <div class="two-col">
-      <section class="section" id="calc">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">공시지원금 vs 선택약정 25% 계산기</h2>
-            <p class="section-sub">24개월 기준 총 납부액을 직접 비교해 보세요</p>
-          </div>
+    <section class="section" id="compare">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">같은 기종, 세 통신사</p>
+          <h2 class="section-title">통신사별 총지출 비교</h2>
+          <p class="section-sub">기기값 + 요금제 6개월 + 부가서비스까지, 조건 유지 기간에 실제로 나가는 돈으로 비교합니다.</p>
         </div>
+      </div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="calcDevice">기종 (출고가)</label>
-            <select id="calcDevice"></select>
-          </div>
-          <div class="field">
-            <label for="calcPlan">월 요금제</label>
-            <select id="calcPlan">
-              <option value="110000">5G 프리미엄 (월 110,000원)</option>
-              <option value="89000">5G 스탠다드 (월 89,000원)</option>
-              <option value="69000" selected>5G 라이트 (월 69,000원)</option>
-              <option value="55000">5G 슬림 (월 55,000원)</option>
-              <option value="39000">LTE·알뜰 (월 39,000원)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="calcSubsidy">공시지원금 (매장 안내 금액)</label>
-            <input id="calcSubsidy" type="number" inputmode="numeric" min="0" step="10000" placeholder="예: 480000" />
-            <p class="field-hint">매장에 문의해 안내받은 공시지원금을 입력하면 비교가 계산됩니다.</p>
-          </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="cmpModel">기종</label>
+          <select id="cmpModel"></select>
         </div>
-
-        <div class="calc-result">
-          <div class="calc-line">
-            <span class="calc-name">공시지원금형 · 24개월 총액</span>
-            <span class="calc-num muted" id="calcPublic">공시지원금 입력 시 계산</span>
-          </div>
-          <div class="calc-line">
-            <span class="calc-name">선택약정 25%형 · 24개월 총액</span>
-            <span class="calc-num" id="calcContract">-</span>
-          </div>
-          <div class="calc-verdict" id="calcVerdict">기종과 요금제를 고르면 선택약정 25% 기준 금액이 계산됩니다.</div>
-          <p class="calc-note">출고가는 제조사 공식 출고가 기준입니다. 실제 판매가는 매장 지원금과 통신사 정책에 따라 달라지므로, 정확한 조건은 010-3440-1624로 문의해 주세요.</p>
+        <div class="field">
+          <label for="cmpType">가입 유형</label>
+          <select id="cmpType">
+            <option value="번호이동">번호이동 (번이)</option>
+            <option value="기기변경">기기변경 (기변)</option>
+          </select>
         </div>
-      </section>
+      </div>
 
-      <section class="section" id="consultForm">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">1분 간편 상담 신청</h2>
-            <p class="section-sub">방문 전에 미리 조건 확인해 드립니다</p>
-          </div>
+      <div class="compare-grid" id="compareGrid"></div>
+
+      <ul class="fine-print">
+        <li>요금제는 6개월 유지 기준으로 계산했습니다.</li>
+        <li>부가서비스는 <strong>금액이 공개된 항목만</strong> 더했습니다. 파손보험·폰교체패스는 기종별 금액이 달라 계산에서 빠져 있습니다.</li>
+        <li>미성년자·카드 미발급 등 추가금은 고객님 상황에 따라 달라져 계산에 넣지 않았습니다.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="consult">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">방문 전 조건 확인</p>
+          <h2 class="section-title">1분 상담 신청</h2>
+          <p class="section-sub">원하는 기종·통신사를 적으면 문자로 바로 보낼 수 있게 정리해 드립니다.</p>
         </div>
+      </div>
 
-        <form class="form-grid" id="leadForm" novalidate>
-          <div class="field">
-            <label for="leadName">성함</label>
-            <input id="leadName" type="text" placeholder="예: 홍길동" required />
-          </div>
-          <div class="field">
-            <label for="leadPhone">연락처</label>
-            <input id="leadPhone" type="tel" placeholder="010-1234-5678" required />
-          </div>
-          <div class="field">
-            <label for="leadModel">희망 기종 / 통신사</label>
-            <input id="leadModel" type="text" value="갤럭시 S25 울트라 · SKT 번호이동" />
-          </div>
-          <div class="field">
-            <label for="leadVisit">상담 방식</label>
-            <select id="leadVisit">
-              <option value="매장 방문 상담">매장 방문 상담 (당일 개통)</option>
-              <option value="전화·문자 비대면 견적">전화·문자 비대면 견적</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="leadNote">문의사항 (선택)</label>
-            <textarea id="leadNote" placeholder="인터넷·가족 결합 여부, 원하는 색상, 현재 쓰는 요금제 등"></textarea>
-          </div>
+      <form class="form-grid" id="leadForm" novalidate>
+        <div class="field">
+          <label for="leadName">성함</label>
+          <input id="leadName" type="text" placeholder="예: 홍길동" required />
+        </div>
+        <div class="field">
+          <label for="leadPhone">연락처</label>
+          <input id="leadPhone" type="tel" placeholder="010-1234-5678" required />
+        </div>
+        <div class="field">
+          <label for="leadModel">희망 기종 / 통신사</label>
+          <input id="leadModel" type="text" value="갤럭시 S26 울트라 256GB · SKT 번이" />
+        </div>
+        <div class="field">
+          <label for="leadVisit">상담 방식</label>
+          <select id="leadVisit">
+            <option value="매장 방문 상담">매장 방문 상담 (당일 개통)</option>
+            <option value="전화·문자 비대면 견적">전화·문자 비대면 견적</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="leadNote">문의사항 (선택)</label>
+          <textarea id="leadNote" placeholder="인터넷·가족 결합 여부, 원하는 색상, 기존에 쓰던 요금제 등"></textarea>
+        </div>
+        <div class="field-full">
           <button type="submit" class="btn btn-primary btn-block">상담 내용 정리하기</button>
-          <p class="field-hint" style="margin-top:-4px;">입력한 내용은 서버로 전송되지 않습니다. 다음 단계에서 문자나 전화로 매장에 바로 보내실 수 있게 정리해 드립니다.</p>
-        </form>
-
-        <div class="result-panel" id="resultPanel" aria-live="polite">
-          <div class="result-title">상담 내용이 정리되었습니다</div>
-          <div class="result-sub">아래 내용을 문자로 보내시거나 전화로 그대로 말씀하시면 됩니다.</div>
-          <div class="result-pre" id="resultText"></div>
-          <div class="result-actions">
-            <a class="btn btn-primary btn-block" id="smsBtn" href="sms:010-3440-1624">💬 문자로 보내기</a>
-            <a class="btn btn-success btn-block" id="telBtn" href="tel:010-3440-1624">📞 전화 걸기</a>
-            <button type="button" class="btn btn-secondary btn-block" id="copyBtn" style="grid-column:1 / -1;">내용 복사하기</button>
-          </div>
+          <p class="field-hint" style="margin-top:6px;">입력한 내용은 서버로 전송되지 않습니다. 다음 단계에서 문자·카톡·전화로 매장에 바로 보낼 수 있게 정리해 드립니다.</p>
         </div>
-      </section>
-    </div>
+      </form>
+
+      <div class="result-panel" id="resultPanel" aria-live="polite">
+        <div class="result-title">상담 내용이 정리되었습니다</div>
+        <div class="result-sub">아래 내용을 문자로 보내시거나 전화로 그대로 말씀하시면 됩니다.</div>
+        <div class="result-pre" id="resultText"></div>
+        <div class="result-actions">
+          <a class="btn btn-primary btn-block" id="smsBtn" href="sms:010-3440-1624">💬 문자로 보내기</a>
+          <a class="btn btn-success btn-block" id="telBtn" href="tel:010-3440-1624">📞 전화 걸기</a>
+          <a class="btn btn-kakao btn-block result-wide" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널로 상담</a>
+          <button type="button" class="btn btn-secondary btn-block result-wide" id="copyBtn">내용 복사하기</button>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="store">
       <div class="section-head">
         <h2 class="section-title">매장 안내 &amp; 오시는 길</h2>
       </div>
+
+      <div class="rating-strip">
+        <span class="rating-pill">당근 리뷰 <b>676</b>개 · 평점 <b>4.9</b></span>
+        <span class="rating-pill">단골 <b>1,681</b>명</span>
+        <span class="rating-pill">사전승낙서 보유</span>
+      </div>
+
       <div class="info-list" style="margin-bottom:14px;">
         <div class="info-row">
           <span class="info-k">상호</span>
@@ -955,6 +1223,14 @@
           <span class="info-v"><a href="tel:010-3440-1624">010-3440-1624</a></span>
         </div>
         <div class="info-row">
+          <span class="info-k">카카오채널</span>
+          <span class="info-v"><a href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">매일 시세표 · 상담</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-k">공통지원금·제휴카드</span>
+          <span class="info-v"><a href="https://pf.kakao.com/_RWkAX/112582522" target="_blank" rel="noopener">상세 안내 보기</a></span>
+        </div>
+        <div class="info-row">
           <span class="info-k">사전승낙서</span>
           <span class="info-v"><a href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">공식 인증 확인하기</a></span>
         </div>
@@ -967,13 +1243,14 @@
 
     <p class="footer-note">
       광주휴대폰성지 든든통신 · 광주광역시 광산구 풍영로 43 1층 · 010-3440-1624<br />
-      표시된 출고가는 제조사 공식 출고가이며, 실제 판매 조건은 매장 문의로 확인해 주세요.
+      표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.
     </p>
   </div>
 
   <div class="bottom-bar">
-    <a class="btn btn-secondary" href="tel:010-3440-1624">📞 전화 상담</a>
-    <button type="button" class="btn btn-primary" onclick="document.getElementById('consultForm').scrollIntoView({behavior:'smooth'})">💬 상담 신청</button>
+    <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카톡 상담</a>
+    <a class="btn btn-secondary" href="sms:010-3440-1624">✉️ 문자</a>
+    <a class="btn btn-primary" href="tel:010-3440-1624">📞 전화</a>
   </div>
 
   <script type="application/ld+json">
@@ -1002,243 +1279,315 @@
   </script>
 
   <script>
-    const PHONES = [
-      {
-        id: "s25u",
-        name: "갤럭시 S25 울트라 256GB",
-        spec: "티타늄 블랙 · 2억 화소 카메라",
-        msrp: 1698400,
-        badge: "인기 1위"
-      },
-      {
-        id: "s25",
-        name: "갤럭시 S25 256GB",
-        spec: "아이스블루 · 가벼운 플래그십",
-        msrp: 1155000,
-        badge: "가성비 추천"
-      },
-      {
-        id: "ip16p",
-        name: "아이폰 16 프로 128GB",
-        spec: "데저트 티타늄 · A18 Pro",
-        msrp: 1550000,
-        badge: "당일 수령"
-      },
-      {
-        id: "ip16",
-        name: "아이폰 16 128GB",
-        spec: "화이트 · 핑크 · 블랙",
-        msrp: 1250000,
-        badge: "학생·직장인 인기"
-      }
-    ];
-
-    const state = {
-      carrier: "SKT",
-      type: "번호이동"
-    };
-
-    const formatWon = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
-
-    function renderPhones() {
-      const grid = document.getElementById("phoneGrid");
-      grid.innerHTML = PHONES.map((p) => `
-        <div class="phone-card">
-          <div class="phone-card-top">
-            <div>
-              <div class="phone-name">${p.name}</div>
-              <div class="phone-spec">${p.spec}</div>
-            </div>
-            <span class="tag">${p.badge}</span>
-          </div>
-          <div class="price-box">
-            <span class="price-label">출고가</span>
-            <span class="price-val">${formatWon(p.msrp)}</span>
-          </div>
-          <div class="price-meta">
-            <span>${state.carrier} · ${state.type}</span>
-            <span>지원금 문의 시 안내</span>
-          </div>
-          <button type="button" class="btn btn-secondary" onclick="selectForConsult('${p.name}')">
-            이 기종으로 조건 문의
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function initCalcSelect() {
-      const sel = document.getElementById("calcDevice");
-      sel.innerHTML = PHONES.map((p) => `<option value="${p.id}">${p.name} · ${formatWon(p.msrp)}</option>`).join("");
-    }
-
-    function updateCalc() {
-      const devId = document.getElementById("calcDevice").value;
-      const plan = Number(document.getElementById("calcPlan").value);
-      const phone = PHONES.find((p) => p.id === devId) || PHONES[0];
-      const subsidyRaw = document.getElementById("calcSubsidy").value;
-      const subsidy = Math.max(0, Number(subsidyRaw) || 0);
-      const hasSubsidy = subsidyRaw !== "" && Number(subsidyRaw) > 0;
-
-      const contractTotal = phone.msrp + plan * 0.75 * 24;
-      document.getElementById("calcContract").textContent = formatWon(contractTotal);
-
-      const publicEl = document.getElementById("calcPublic");
-      const verdictEl = document.getElementById("calcVerdict");
-
-      if (!hasSubsidy) {
-        publicEl.textContent = "공시지원금 입력 시 계산";
-        publicEl.classList.add("muted");
-        verdictEl.textContent = "공시지원금을 입력하시면 두 방식의 24개월 총 납부액을 비교해 드립니다. 공시지원금은 매장에 문의해 주세요.";
-        return;
-      }
-
-      const publicDevice = Math.max(0, phone.msrp - subsidy);
-      const publicTotal = publicDevice + plan * 24;
-      publicEl.textContent = formatWon(publicTotal);
-      publicEl.classList.remove("muted");
-
-      const diff = Math.abs(publicTotal - contractTotal);
-      if (diff < 1000) {
-        verdictEl.textContent = "두 방식의 24개월 총 납부액이 거의 같습니다. 방문하실 때 요금제와 결합 할인까지 함께 비교해 드립니다.";
-      } else if (publicTotal < contractTotal) {
-        verdictEl.textContent = `공시지원금형이 24개월 기준 ${formatWon(diff)} 더 유리합니다. (요금제 ${formatWon(plan)} 기준)`;
-      } else {
-        verdictEl.textContent = `선택약정 25%형이 24개월 기준 ${formatWon(diff)} 더 유리합니다. (요금제 ${formatWon(plan)} 기준)`;
-      }
-    }
-
-    window.selectForConsult = function (modelName) {
-      document.getElementById("leadModel").value = `${modelName} · ${state.carrier} ${state.type}`;
-      document.getElementById("consultForm").scrollIntoView({ behavior: "smooth" });
-    };
-
-    document.querySelectorAll("#carrierTabs .seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#carrierTabs .seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.carrier = btn.dataset.carrier;
-        renderPhones();
-      });
-    });
-
-    document.querySelectorAll("#typeTabs .seg-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#typeTabs .seg-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.type = btn.dataset.type;
-        renderPhones();
-      });
-    });
-
-    document.getElementById("calcDevice").addEventListener("change", updateCalc);
-    document.getElementById("calcPlan").addEventListener("change", updateCalc);
-    document.getElementById("calcSubsidy").addEventListener("input", updateCalc);
-
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameEl = document.getElementById("leadName");
-      const phoneEl = document.getElementById("leadPhone");
-      const name = nameEl.value.trim();
-      const phone = phoneEl.value.trim();
-
-      if (!name) {
-        nameEl.focus();
-        nameEl.style.borderColor = "#dc2626";
-        return;
-      }
-      if (!phone) {
-        phoneEl.focus();
-        phoneEl.style.borderColor = "#dc2626";
-        return;
-      }
-      nameEl.style.borderColor = "";
-      phoneEl.style.borderColor = "";
-
-      const model = document.getElementById("leadModel").value.trim();
-      const visit = document.getElementById("leadVisit").value;
-      const note = document.getElementById("leadNote").value.trim();
-
-      const lines = [
-        "[든든통신 상담 신청]",
-        "성함: " + name,
-        "연락처: " + phone,
-        "희망 기종/통신사: " + (model || "-"),
-        "상담 방식: " + visit
-      ];
-      if (note) lines.push("문의사항: " + note);
-      lines.push("", "위 내용으로 오늘 조건 안내 부탁드립니다.");
-
-      const text = lines.join("\n");
-      document.getElementById("resultText").textContent = text;
-      document.getElementById("smsBtn").href = "sms:010-3440-1624?body=" + encodeURIComponent(text);
-      document.getElementById("resultPanel").classList.add("show");
-      document.getElementById("resultPanel").scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      const text = document.getElementById("resultText").textContent;
-      const btn = document.getElementById("copyBtn");
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = "복사되었습니다 ✓";
-      } catch (err) {
-        const range = document.createRange();
-        range.selectNodeContents(document.getElementById("resultText"));
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        btn.textContent = "길게 눌러 복사해 주세요";
-      }
-      setTimeout(() => { btn.textContent = "내용 복사하기"; }, 2200);
-    });
-
-    initCalcSelect();
-    renderPhones();
-    updateCalc();
-  </script>
-
-  <script>
-    /* 1차 자동 상담·견적 챗봇 (시안) — 외부 전송 없이 브라우저 안에서만 동작합니다. */
+    /* 든든통신 12/9 시세·조건 데이터와 화면 렌더링 */
     (function () {
       "use strict";
 
       var TEL = "010-3440-1624";
-      var EXAMPLE_SUBSIDY = 480000;
-      var EXAMPLE_PLAN = 89000;
+      var KAKAO_PRICE = "https://pf.kakao.com/_RWkAX/112226066";
+      var KAKAO_INFO = "https://pf.kakao.com/_RWkAX/112582522";
+      var TABLE_DATE = "2026.12.09";
 
       var MODELS = [
-        { id: "s25u", label: "갤럭시 S25 울트라", full: "갤럭시 S25 울트라 256GB", msrp: 1698400, keys: ["s25울트라", "s25u", "s25ultra", "울트라", "갤럭시s25울트라"] },
-        { id: "s25", label: "갤럭시 S25", full: "갤럭시 S25 256GB", msrp: 1155000, keys: ["s25", "갤럭시s25"] },
-        { id: "ip16p", label: "아이폰 16 프로", full: "아이폰 16 프로 128GB", msrp: 1550000, keys: ["아이폰16프로", "ip16p", "16프로", "아이폰16pro"] },
-        { id: "ip16", label: "아이폰 16", full: "아이폰 16 128GB", msrp: 1250000, keys: ["아이폰16", "ip16", "아이폰"] }
+        { id: "s26", name: "갤럭시 S26", mem: "256GB", keys: ["갤럭시s26", "s26"] },
+        { id: "s26p", name: "갤럭시 S26+", mem: "256GB", keys: ["갤럭시s26+", "s26+", "s26플러스", "s26plus"] },
+        { id: "s26u", name: "갤럭시 S26 울트라", mem: "256GB", keys: ["갤럭시s26울트라", "s26울트라", "s26u", "s26ultra"] },
+        { id: "flip8", name: "갤럭시 Z 플립8", mem: "", keys: ["갤럭시z플립8", "플립8", "z플립8", "플립"] },
+        { id: "fold8w", name: "갤럭시 Z 폴드8 와이드", mem: "", keys: ["폴드8와이드", "폴드8w", "z폴드8와이드"] },
+        { id: "fold8u", name: "갤럭시 Z 폴드8 울트라", mem: "", keys: ["폴드8울트라", "폴드8u", "z폴드8울트라"] },
+        { id: "ip17", name: "아이폰 17", mem: "", keys: ["아이폰17", "아17", "iphone17"] },
+        { id: "ip17p", name: "아이폰 17 프로", mem: "", keys: ["아이폰17프로", "아17프로", "아17p", "17프로"] },
+        { id: "ip18p", name: "아이폰 18 프로", mem: "256GB", keys: ["아이폰18프로", "아18프로", "아18pro", "아이폰18pro"] },
+        { id: "ip18pm", name: "아이폰 18 프로 맥스", mem: "256GB", keys: ["아이폰18프로맥스", "아18프로맥스", "아18pm", "프로맥스", "아이폰18pm"] }
       ];
 
-      var CARRIERS = ["SKT", "KT", "LG U+"];
-      var TYPES = ["번호이동", "기기변경"];
+      /* 단위: 만원. 음수 = 페이백, "soldout" = 재고 소진, null = 표에 없음 */
+      var PRICES = {
+        s26:    { SKT: { mv: -17, ch: 0 },            KT: { mv: -25, ch: -8 },   LG: { mv: -37, ch: -19 } },
+        s26p:   { SKT: { mv: "soldout", ch: "soldout" }, KT: { mv: 13, ch: 33 }, LG: { mv: -14, ch: 15 } },
+        s26u:   { SKT: { mv: 38, ch: 56 },            KT: { mv: 37, ch: 57 },    LG: { mv: 17, ch: 48 } },
+        flip8:  { SKT: { mv: 33, ch: 50 },            KT: { mv: 39, ch: 41 },    LG: { mv: 20, ch: 24 } },
+        fold8w: { SKT: { mv: 91, ch: 84 },            KT: { mv: 75, ch: 94 },    LG: { mv: 82, ch: 74 } },
+        fold8u: { SKT: { mv: 122, ch: 139 },          KT: { mv: 128, ch: 130 },  LG: { mv: 109, ch: 113 } },
+        ip17:   { SKT: { mv: 45, ch: 38 },            KT: { mv: 19, ch: 37 },    LG: { mv: 22, ch: 55 } },
+        ip17p:  { SKT: { mv: null, ch: null },        KT: { mv: 45, ch: 58 },    LG: { mv: null, ch: null } },
+        ip18p:  { SKT: { mv: 75, ch: 100 },           KT: { mv: 63, ch: 84 },    LG: { mv: 58, ch: 88 } },
+        ip18pm: { SKT: { mv: 166, ch: 172 },          KT: { mv: 111, ch: 132 },  LG: { mv: 104, ch: 134 } }
+      };
 
-      var FAQS = [
-        {
-          q: "부가서비스 필수인가요?",
-          a: "필수가 아닙니다. 부가서비스는 원하실 때만 안내드리고, 가입 전에 조건을 먼저 다 확인해 드립니다.\n(시안 예시 답변 — 실제 매장 정책으로 교체 가능)"
+      var CARRIERS = ["SKT", "KT", "LG"];
+
+      var CONDITIONS = {
+        SKT: {
+          key: "SKT",
+          tone: "skt",
+          plan: { label: "우주패스 109,000원", price: 109000, months: 6 },
+          addons: [
+            { name: "마이스마트콜3", price: 3500, months: 2 },
+            { name: "휴대폰 파손보험", price: null, months: 2, priceNote: "기종별 상이" },
+            { name: "우주패스", price: 0, months: 4 }
+          ],
+          extras: [
+            "만 14세 미만 · 60세 이상 · 우주패스 기가입자 등 가입 불가 시 2만원 추가",
+            "만 14세 미만 · 69세 이상은 마이스마트콜 가입 불가(컬러링·콜키퍼 가입자 포함) → 마스콜 기가입자나 가입 불가 시 4만원 추가"
+          ],
+          extraShort: ["우주패스 가입 불가 시 +2만원", "마스콜 가입 불가 시 +4만원"]
         },
-        {
-          q: "제휴카드 써야 하나요?",
-          a: "제휴카드는 선택 사항입니다. 카드 없이도 그대로 상담·개통 가능하고, 카드 혜택은 원하실 때만 따로 안내드립니다.\n(시안 예시 답변 — 실제 매장 정책으로 교체 가능)"
+        KT: {
+          key: "KT",
+          tone: "kt",
+          plan: { label: "유튜브 요금제", price: { mv: 120000, ch: 110000 }, months: 6 },
+          addons: [
+            { name: "휴대폰 파손보험", price: null, months: 4, priceNote: "기종별 상이" },
+            { name: "필수팩", price: 9900, months: 4 },
+            { name: "티빙구독", price: 9500, months: 4 }
+          ],
+          extras: [
+            "미성년자 개통 건은 기기값 2만원 추가",
+            "카드 자동이체 2개월 조건 · 카드 미발급 시 4만원 추가"
+          ],
+          extraShort: ["미성년자 +2만원", "카드 미발급 시 +4만원"]
         },
-        {
-          q: "기존 폰 반납해야 하나요?",
-          a: "반납은 필수가 아닙니다. 번호이동·기기변경 모두 기존 폰은 그대로 쓰실 수 있고, 사진·연락처 데이터 이전도 무료로 도와드립니다.\n(시안 예시 답변 — 실제 매장 정책으로 교체 가능)"
-        },
-        {
-          q: "오늘 방문 개통 되나요?",
-          a: "네, 연중무휴 10:00~20:00 영업이라 재고가 있으면 당일 개통됩니다. 방문 전에 010-3440-1624로 오늘 재고와 조건을 확인하시면 가장 정확합니다.\n(시안 예시 답변 — 실제 매장 정책으로 교체 가능)"
+        LG: {
+          key: "LG U+",
+          tone: "lg",
+          plan: { label: "티빙 115,000원", price: 115000, months: 6 },
+          addons: [
+            { name: "브이컬 음악감상+벨링콘텐츠팩", price: 15400, months: 3 },
+            { name: "교보문고 sam+구글원", price: 16500, months: 3 },
+            { name: "폰교체패스", price: null, months: 3, priceNote: "기종별 금액 상이" }
+          ],
+          extras: [
+            "만 14세 미만은 교보문고 sam+구글원 가입 불가 시 5만원 추가"
+          ],
+          extraShort: ["교보문고 sam+구글원 불가 시 +5만원"]
         }
-      ];
+      };
 
+      var TYPE_KEYS = { "번호이동": "mv", "기기변경": "ch" };
+      var TYPE_SHORT = { "번호이동": "번이", "기기변경": "기변" };
+
+      var state = { carrier: "SKT", type: "번호이동" };
+
+      function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+      function manText(n) { return Math.abs(n) + "만"; }
+
+      function priceView(v) {
+        if (v === "soldout") return { cls: "soldout", big: "소진", unit: "", tag: "재고 소진", kind: "soldout" };
+        if (v === null || v === undefined) return { cls: "ask", big: "문의", unit: "", tag: "카톡 확인", kind: "ask" };
+        if (v < 0) return { cls: "payback", big: manText(v), unit: "원", tag: "페이백", kind: "payback" };
+        if (v === 0) return { cls: "zero", big: "0", unit: "원", tag: "현금완납", kind: "zero" };
+        return { cls: "cash", big: manText(v), unit: "원", tag: "현금완납", kind: "cash" };
+      }
+
+      function priceShort(v) {
+        if (v === "soldout") return "소진";
+        if (v === null || v === undefined) return "문의";
+        if (v < 0) return manText(v) + "원 페이백";
+        if (v === 0) return "0원";
+        return manText(v) + "원";
+      }
+
+      function planOf(carrier, type) {
+        var c = CONDITIONS[carrier];
+        var k = TYPE_KEYS[type] || "mv";
+        var price = (typeof c.plan.price === "number") ? c.plan.price : c.plan.price[k];
+        var label = (typeof c.plan.price === "number") ? c.plan.label : "유튜브 " + price.toLocaleString("ko-KR") + "원";
+        return { label: label, price: price, months: c.plan.months };
+      }
+
+      function addonLine(a) {
+        if (a.price === null || a.price === undefined) {
+          return a.name + " · " + a.months + "개월 (" + (a.priceNote || "금액 상이") + ")";
+        }
+        return a.name + " " + won(a.price) + " · " + a.months + "개월";
+      }
+
+      function addonSum(c) {
+        return c.addons.reduce(function (s, a) {
+          return s + (a.price === null || a.price === undefined ? 0 : a.price * a.months);
+        }, 0);
+      }
+
+      function quoteOf(modelId, carrier, type) {
+        var c = CONDITIONS[carrier];
+        var raw = PRICES[modelId][carrier][TYPE_KEYS[type] || "mv"];
+        var plan = planOf(carrier, type);
+        var addons = addonSum(c);
+        var unknown = c.addons.filter(function (a) { return a.price === null || a.price === undefined; })
+          .map(function (a) { return a.name; });
+        var available = raw !== null && raw !== undefined && raw !== "soldout";
+        var device = available ? raw * 10000 : null;
+        var planTotal = plan.price * plan.months;
+        var total = available ? device + planTotal + addons : null;
+        return {
+          raw: raw,
+          device: device,
+          plan: plan,
+          planTotal: planTotal,
+          addons: addons,
+          unknown: unknown,
+          total: total,
+          available: available
+        };
+      }
+
+      /* ---------- 시세표 ---------- */
+      function renderPriceList() {
+        var k = TYPE_KEYS[state.type];
+        var ok = k === "mv" ? "ch" : "mv";
+        var otherType = state.type === "번호이동" ? "기변" : "번이";
+        var wrap = document.getElementById("priceList");
+
+        /* 12/9 시세표에 실제로 적힌 조합만 노출합니다 (표에 없는 기종·조합은 숨김) */
+        var listed = MODELS.filter(function (m) {
+          var v = PRICES[m.id][state.carrier][k];
+          return v !== null && v !== undefined;
+        });
+
+        wrap.innerHTML = listed.map(function (m) {
+          var v = PRICES[m.id][state.carrier][k];
+          var ov = PRICES[m.id][state.carrier][ok];
+          var pv = priceView(v);
+          var alt = (ov === null || ov === undefined) ? "" : otherType + " " + priceShort(ov);
+          return '<button type="button" class="price-row ' + pv.cls + '" data-model="' + m.id + '" aria-label="' +
+            m.name + ' ' + state.carrier + ' ' + state.type + ' 견적 보기">' +
+            '<span class="pr-main">' +
+              '<span class="pr-model">' + m.name + (m.mem ? ' <em>' + m.mem + '</em>' : '') + '</span>' +
+              (alt ? '<span class="pr-alt">' + alt + '</span>' : '') +
+            '</span>' +
+            '<span class="pr-right">' +
+              '<span class="pr-amount">' + pv.big + (pv.unit ? '<i>' + pv.unit + '</i>' : '') + '</span>' +
+              '<span class="pr-tag">' + pv.tag + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join("");
+
+        document.getElementById("listMeta").textContent =
+          state.carrier + " " + state.type + " 기준 · " + listed.length + "기종 · " + TABLE_DATE + " 시세";
+      }
+
+      function renderCondBrief() {
+        var c = CONDITIONS[state.carrier];
+        var plan = planOf(state.carrier, state.type);
+        document.getElementById("condBrief").innerHTML =
+          '<span class="cb-k">조건</span>' +
+          '<span class="cb-v">' + plan.label + ' ' + plan.months + '개월 유지 + 부가서비스 ' + c.addons.length + '종</span>' +
+          '<a href="#cond">자세히</a>';
+      }
+
+      /* ---------- 개통 조건 카드 ---------- */
+      function renderConditions() {
+        var grid = document.getElementById("condGrid");
+        grid.innerHTML = CARRIERS.map(function (key) {
+          var c = CONDITIONS[key];
+          var planItems;
+          if (typeof c.plan.price === "number") {
+            planItems = ['<li><b>' + c.plan.label + '</b> · ' + c.plan.months + '개월 유지</li>'];
+          } else {
+            planItems = [
+              '<li><b>번이</b> 유튜브 ' + won(c.plan.price.mv) + ' · ' + c.plan.months + '개월</li>',
+              '<li><b>기변</b> 유튜브 ' + won(c.plan.price.ch) + ' · ' + c.plan.months + '개월</li>'
+            ];
+          }
+
+          var addonItems = c.addons.map(function (a) {
+            var priceTxt = (a.price === null || a.price === undefined)
+              ? '<em>' + (a.priceNote || '금액 상이') + '</em>'
+              : '<b>' + won(a.price) + '</b>';
+            return '<li>' + a.name + ' ' + priceTxt + ' · ' + a.months + '개월</li>';
+          });
+
+          var extraItems = c.extras.map(function (t) { return '<li>' + t + '</li>'; });
+
+          return '<div class="cond-card">' +
+            '<div class="cond-card-head">' +
+              '<span class="carrier-dot ' + c.tone + '"></span>' +
+              '<span class="cond-carrier">' + c.key + '</span>' +
+            '</div>' +
+            '<div class="cond-label">요금제 유지</div>' +
+            '<ul class="cond-list">' + planItems.join("") + '</ul>' +
+            '<div class="cond-label">부가서비스</div>' +
+            '<ul class="cond-list">' + addonItems.join("") + '</ul>' +
+            '<div class="cond-label">추가금 (해당 시)</div>' +
+            '<ul class="cond-list extras">' + extraItems.join("") + '</ul>' +
+            '<div class="cond-foot"><a href="' + KAKAO_INFO + '" target="_blank" rel="noopener">공통지원금·제휴카드 상세 ›</a></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      /* ---------- 통신사 비교 ---------- */
+      function renderCompare() {
+        var modelId = document.getElementById("cmpModel").value;
+        var type = document.getElementById("cmpType").value;
+        var model = MODELS.filter(function (m) { return m.id === modelId; })[0];
+        var grid = document.getElementById("compareGrid");
+
+        var rows = CARRIERS.map(function (carrier) {
+          var q = quoteOf(modelId, carrier, type);
+          var pv = priceView(q.raw);
+          return { carrier: carrier, q: q, pv: pv };
+        });
+
+        var bestTotal = null;
+        rows.forEach(function (r) {
+          if (r.q.available && (bestTotal === null || r.q.total < bestTotal)) bestTotal = r.q.total;
+        });
+
+        grid.innerHTML = rows.map(function (r) {
+          var c = CONDITIONS[r.carrier];
+          var isBest = r.q.available && bestTotal !== null && r.q.total === bestTotal;
+
+          var deviceBlock;
+          if (!r.q.available) {
+            deviceBlock = '<div class="cmp-device muted">' + r.pv.big + '<small>' + r.pv.tag + '</small></div>';
+          } else if (r.q.raw < 0) {
+            deviceBlock = '<div class="cmp-device payback">' + r.pv.big + r.pv.unit + '<small>페이백</small></div>';
+          } else {
+            deviceBlock = '<div class="cmp-device">' + r.pv.big + r.pv.unit + '<small>현금완납</small></div>';
+          }
+
+          var lines = '';
+          if (r.q.available) {
+            lines =
+              '<div class="cmp-lines">' +
+                '<div class="cmp-line"><span>기기 ' + (r.q.raw < 0 ? '페이백' : '현금완납') + '</span><b>' + won(r.q.device) + '</b></div>' +
+                '<div class="cmp-line"><span>요금제 ' + r.q.plan.months + '개월</span><b>' + won(r.q.planTotal) + '</b></div>' +
+                '<div class="cmp-line"><span>부가서비스</span><b>' + won(r.q.addons) + '</b></div>' +
+              '</div>' +
+              '<div class="cmp-total"><span>조건 유지 총지출</span><b>' + won(r.q.total) + '</b></div>';
+          } else {
+            lines = '<div class="cmp-total"><span>오늘 조건</span><b>' + (r.pv.kind === "soldout" ? "재고 소진" : "시세표에 없음") + '</b></div>';
+          }
+
+          var note = r.q.unknown.length
+            ? r.q.unknown.join("·") + " 금액은 기종별 상이로 제외"
+            : "공개 금액 전액 반영";
+
+          return '<div class="compare-card' + (isBest ? ' best' : '') + (r.q.available ? '' : ' dim') + '">' +
+            '<div class="cmp-head">' +
+              '<span class="cmp-carrier"><span class="carrier-dot ' + c.tone + '"></span>' + c.key + '</span>' +
+              (isBest ? '<span class="cmp-badge">조건 최저</span>' : '') +
+            '</div>' +
+            deviceBlock +
+            '<div class="cmp-meta">' + r.q.plan.label + ' · ' + r.q.plan.months + '개월 + 부가 ' + c.addons.length + '종</div>' +
+            lines +
+            '<div class="cmp-note">' + note + '</div>' +
+            '<div class="cmp-foot">' +
+              (r.pv.kind === "ask"
+                ? '<div class="cmp-note">12/9 시세표에 없는 조합입니다. 카톡으로 문의해 주세요.</div>'
+                : '<button type="button" class="btn btn-secondary btn-sm" data-carrier="' + r.carrier + '" data-model="' + modelId + '">' +
+                    (r.q.available ? '이 조건으로 견적' : '카톡으로 문의') +
+                  '</button>') +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      /* ---------- 챗봇 ---------- */
       var chat = { model: null, carrier: null, type: null, step: "model", asked: [] };
 
       function $(id) { return document.getElementById(id); }
-      function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
       function logBox() { return $("chatLog"); }
       function scrollBottom() { var b = logBox(); b.scrollTop = b.scrollHeight; }
 
@@ -1267,6 +1616,7 @@
       function setChips(items) {
         var box = $("chatQuick");
         box.innerHTML = "";
+        if (!items || !items.length) return;
         items.forEach(function (item) {
           var btn = document.createElement("button");
           btn.type = "button";
@@ -1283,45 +1633,49 @@
       function askModel(withPrompt) {
         chat.step = "model";
         if (withPrompt) botSay("원하시는 기종을 다시 골라 주세요.");
-        setChips(MODELS.map(function (m) {
-          return { label: m.label, on: function () { pickModel(m); } };
-        }));
+        var picks = ["s26", "s26u", "flip8", "ip17", "ip18pm"];
+        var chips = MODELS.filter(function (m) { return picks.indexOf(m.id) !== -1; }).map(function (m) {
+          return { label: m.name, on: function () { pickModel(m); } };
+        });
+        chips.push({ label: "전체 시세표 보기", on: function () { document.getElementById("price").scrollIntoView({ behavior: "smooth" }); } });
+        setChips(chips);
       }
 
       function askCarrier() {
         chat.step = "carrier";
         botSay("통신사는 어디로 하시겠어요?");
         setChips(CARRIERS.map(function (c) {
-          return { label: c, on: function () { pickCarrier(c); } };
+          return { label: CONDITIONS[c].key, on: function () { pickCarrier(c); } };
         }));
       }
 
       function askType() {
         chat.step = "type";
-        botSay("번호이동과 기기변경 중 어느 쪽인가요?");
-        setChips(TYPES.map(function (t) {
-          return { label: t, on: function () { pickType(t); } };
-        }));
+        botSay("번호이동과 기기변경 중 어느 쪽이세요?");
+        setChips([
+          { label: "번호이동 (번이)", on: function () { pickType("번호이동"); } },
+          { label: "기기변경 (기변)", on: function () { pickType("기기변경"); } }
+        ]);
       }
 
       function pickModel(m) {
-        userSay(m.label);
+        userSay(m.name);
         chat.model = m;
-        botSay(m.label + " 선택하셨습니다.");
+        botSay(m.name + (m.mem ? " " + m.mem : "") + " 보시는군요.");
         afterPick();
       }
 
       function pickCarrier(c) {
-        userSay(c);
+        userSay(CONDITIONS[c].key);
         chat.carrier = c;
-        botSay(c + "로 확인하겠습니다.");
+        botSay(CONDITIONS[c].key + "로 확인하겠습니다.");
         afterPick();
       }
 
       function pickType(t) {
         userSay(t);
         chat.type = t;
-        botSay(t + "으로 정리하겠습니다.");
+        botSay(TYPE_SHORT[t] + " 기준으로 정리하겠습니다.");
         afterPick();
       }
 
@@ -1332,52 +1686,164 @@
         showQuote();
       }
 
+      function smsSummary() {
+        var m = chat.model;
+        var q = (m && chat.carrier && chat.type) ? quoteOf(m.id, chat.carrier, chat.type) : null;
+        var lines = ["[든든통신 " + "12/09" + " 시세 문의]"];
+        lines.push("희망 기종: " + (m ? m.name + (m.mem ? " " + m.mem : "") : "미선택"));
+        lines.push("통신사/유형: " + (chat.carrier ? CONDITIONS[chat.carrier].key : "미선택") + " / " + (chat.type || "미선택"));
+        if (q && q.available) {
+          lines.push("표시가: " + (q.raw < 0 ? manText(q.raw) + "원 페이백" : priceShort(q.raw) + " 현금완납"));
+          lines.push("조건 유지 총지출: " + won(q.total) + " (요금제 " + q.plan.months + "개월 + 부가 " + CONDITIONS[chat.carrier].addons.length + "종)");
+        } else if (q) {
+          lines.push("표시가: " + priceView(q.raw).tag);
+        }
+        if (chat.asked.length) lines.push("궁금한 점: " + chat.asked.join(" / "));
+        lines.push("");
+        lines.push("위 조건으로 개통 가능 여부와 추가금 확인 부탁드립니다.");
+        return lines.join("\n");
+      }
+
+      function smsHref() { return "sms:" + TEL + "?body=" + encodeURIComponent(smsSummary()); }
+
       function showQuote() {
         chat.step = "done";
         var m = chat.model;
-        var device = Math.max(0, m.msrp - EXAMPLE_SUBSIDY);
-        var total24 = device + EXAMPLE_PLAN * 24;
+        var carrier = chat.carrier;
+        var type = chat.type;
+        var c = CONDITIONS[carrier];
+        var q = quoteOf(m.id, carrier, type);
+        var pv = priceView(q.raw);
+        var head = c.key + " · " + TYPE_SHORT[type] + " · 12/09 시세";
 
-        botSay("선택하신 조건으로 예상 견적을 정리했습니다. 아래 금액은 모두 시안 예시입니다.");
-        botCard(
+        if (q.raw === "soldout") {
+          botSay("오늘 " + c.key + " " + TYPE_SHORT[type] + " " + m.name + "는 재고가 소진됐어요. 다른 통신사나 기종으로 보시면 바로 정리해 드릴게요.");
+        } else if (q.raw === null || q.raw === undefined) {
+          botSay("오늘 시세표에 " + c.key + " " + TYPE_SHORT[type] + " " + m.name + " 조합은 없어요. 카톡으로 문의 주시면 당일 조건을 확인해 드립니다.");
+        } else {
+          botSay("12월 9일 시세 기준으로 정리했습니다.");
+        }
+
+        var deviceTxt = q.available
+          ? (q.raw < 0 ? manText(q.raw) + "원 페이백 (기기값 0원 + 현금 지급)" : (q.raw === 0 ? "0원 (기기값 없음)" : manText(q.raw) + "원 현금완납"))
+          : pv.tag;
+
+        var html =
           '<div class="quote-card">' +
-            '<div class="quote-head">[시안 예시] 공시지원금 기준 예상 조건</div>' +
-            '<div class="quote-row"><span>기종</span><b>' + m.full + '</b></div>' +
-            '<div class="quote-row"><span>통신사 · 유형</span><b>' + chat.carrier + ' · ' + chat.type + '</b></div>' +
-            '<div class="quote-row"><span>요금제 유지 (예시)</span><b>월 ' + won(EXAMPLE_PLAN) + ' · 6개월</b></div>' +
-            '<div class="quote-row"><span>부가서비스 (예시)</span><b>없음</b></div>' +
-            '<div class="quote-row"><span>공시지원금 (예시)</span><b>' + won(EXAMPLE_SUBSIDY) + '</b></div>' +
-            '<div class="quote-row"><span>예상 실구매가 (예시)</span><b>' + won(device) + '</b></div>' +
-            '<div class="quote-row"><span>24개월 총 납부 (예시)</span><b>' + won(total24) + '</b></div>' +
-            '<p class="quote-note">(시안 예시 — 실제 매장 기준으로 교체 가능) 요금제 유지 기간·부가서비스 여부 등은 매장 실제 기준을 넣을 자리입니다.</p>' +
-            '<p class="quote-cta">실제 오늘 단가는 아래 버튼으로 바로 확정받으세요!</p>' +
+            '<div class="quote-head">' + head + '</div>' +
+            '<div class="quote-row"><span>기종</span><b>' + m.name + (m.mem ? " " + m.mem : "") + '</b></div>' +
+            '<div class="quote-row"><span>기기</span><b>' + deviceTxt + '</b></div>' +
+            '<div class="quote-row"><span>요금제</span><b>' + q.plan.label + ' · ' + q.plan.months + '개월</b></div>' +
+            '<div class="quote-row"><span>부가서비스</span><b>' + c.addons.map(function (a) {
+              return a.name + (a.price === null || a.price === undefined ? "(" + (a.priceNote || "금액 상이") + ")" : " " + won(a.price)) + " " + a.months + "개월";
+            }).join("<br>") + '</b></div>' +
+            '<div class="quote-row"><span>추가금</span><b>' + c.extraShort.join(" · ") + '</b></div>' +
+            (q.available
+              ? '<div class="quote-row total"><span>조건 유지 총지출</span><b>' + won(q.total) + '</b></div>'
+              : '') +
+            '<p class="quote-note">' +
+              (q.available
+                ? '요금제 ' + q.plan.months + '개월 + 부가서비스 유지 기간 기준 합계입니다. 요금제·부가 요금은 별도 청구.' +
+                  (q.unknown.length ? ' ' + q.unknown.join("·") + '는 기종별 금액이 달라 계산에서 뺐습니다.' : '')
+                : '오늘 시세표 기준 ' + pv.tag + ' 상태입니다.') +
+            '</p>' +
+            '<p class="quote-cta">재고·추가금까지 확정은 카톡이나 전화가 가장 빠릅니다.</p>' +
             '<div class="quote-actions">' +
-              '<a class="btn btn-primary quote-sms" href="' + smsHref() + '">💬 문자로 확정 요청</a>' +
-              '<a class="btn btn-success" href="tel:' + TEL + '">📞 바로 전화</a>' +
+              '<a class="btn btn-kakao quote-kakao" href="' + KAKAO_PRICE + '" target="_blank" rel="noopener">💬 카카오채널로 상담</a>' +
+              '<a class="btn btn-primary quote-sms" href="' + smsHref() + '">✉️ 문자로 보내기</a>' +
+              '<a class="btn btn-success" href="tel:' + TEL + '">📞 전화</a>' +
             '</div>' +
-            '<p class="quote-note">문자에는 위 선택 내용과 채팅에서 물어보신 질문이 함께 정리됩니다.</p>' +
-          '</div>'
-        );
+          '</div>';
+
+        botCard(html);
 
         setChips([
-          { label: "다른 기종으로 비교", on: function () { chat.model = null; askModel(true); } },
-          { label: "요약 복사하기", on: function () { copySummary(); } },
+          { label: "조건 자세히", on: function () { explainConditions(carrier, type); } },
+          { label: "다른 통신사", on: function () { chat.carrier = null; askCarrier(); } },
+          { label: "다른 기종", on: function () { chat.model = null; askModel(true); } },
           { label: "처음부터", on: function () { resetChat(); } }
         ]);
       }
 
-      function buildSummary() {
-        var lines = ["[든든통신 자동상담 요약]"];
-        lines.push("희망 기종: " + (chat.model ? chat.model.full : "미선택"));
-        lines.push("통신사·유형: " + (chat.carrier || "미선택") + " / " + (chat.type || "미선택"));
-        if (chat.asked.length) lines.push("궁금한 점: " + chat.asked.join(" / "));
-        lines.push("");
-        lines.push("위 조건으로 오늘 실제 단가 확정 부탁드립니다.");
-        return lines.join("\n");
+      function explainConditions(carrier, type) {
+        var c = CONDITIONS[carrier];
+        var plan = planOf(carrier, type);
+        var lines = [c.key + " 개통 조건"];
+        lines.push("· 요금제: " + plan.label + " " + plan.months + "개월 유지");
+        lines.push("· 부가서비스: " + c.addons.map(addonLine).join(" / "));
+        lines.push("· 추가금: " + c.extraShort.join(" / "));
+        botSay(lines.join("\n"));
+        if (chat.asked.indexOf("조건") === -1) chat.asked.push("조건");
       }
 
-      function smsHref() {
-        return "sms:" + TEL + "?body=" + encodeURIComponent(buildSummary());
+      var FAQS = [
+        {
+          q: "개통 조건이 어떻게 되나요?",
+          answer: function () {
+            botSay(
+              "통신사마다 조건이 달라요.\n" +
+              "· SKT: 우주패스 109,000원 6개월 + 마이스마트콜3 3,500원(2개월)·파손보험(2개월)·우주패스 0원(4개월)\n" +
+              "· KT: 유튜브 120,000원(번이)/110,000원(기변) 6개월 + 파손보험·필수팩 9,900원·티빙구독 9,500원(4개월)\n" +
+              "· LG U+: 티빙 115,000원 6개월 + 브이컬 15,400원·교보문고 sam+구글원 16,500원·폰교체패스(3개월)\n" +
+              "추가금까지 정리한 표는 위 '개통 조건'에서 보실 수 있어요."
+            );
+            if (chat.asked.indexOf("개통 조건") === -1) chat.asked.push("개통 조건");
+          }
+        },
+        {
+          q: "부가서비스 꼭 해야 하나요?",
+          answer: function () {
+            botSay(
+              "표시된 가격은 위 부가서비스까지 가입·유지했을 때 기준이에요.\n" +
+              "부가서비스를 빼고 싶으시면 가능 여부와 금액 차이를 카톡으로 바로 확인해 드립니다. 조건이 바뀌면 기기값도 달라져요."
+            );
+            if (chat.asked.indexOf("부가서비스") === -1) chat.asked.push("부가서비스");
+          }
+        },
+        {
+          q: "공통지원금·제휴카드도 있나요?",
+          answer: function () {
+            var bubble = addMessage("bot", "");
+            bubble.innerHTML =
+              '<div class="quote-card">통신사별 공통지원금·요금제·부가서비스·제휴카드 상세를 카카오채널에 정리해 두었어요.' +
+              '<div class="quote-actions"><a class="btn btn-kakao" href="' + KAKAO_INFO + '" target="_blank" rel="noopener">📄 상세 안내 보기</a></div></div>';
+            scrollBottom();
+            if (chat.asked.indexOf("공통지원금·제휴카드") === -1) chat.asked.push("공통지원금·제휴카드");
+          }
+        },
+        {
+          q: "페이백이 뭐예요?",
+          answer: function () {
+            botSay(
+              "페이백은 기기값 없이(0원) 표시된 금액을 현금으로 받는 조건이에요.\n예를 들어 -17만이면 기기값 0원 + 17만원 지급입니다.\n지급 시점과 방법은 매장마다 달라서 카톡으로 확인하는 게 가장 정확해요."
+            );
+            if (chat.asked.indexOf("페이백") === -1) chat.asked.push("페이백");
+          }
+        },
+        {
+          q: "재고 소진이면 못 사나요?",
+          answer: function () {
+            botSay(
+              "오늘 그 조합의 물량이 없다는 뜻이에요. 다음 시세표에 다시 올라올 수 있으니, 원하시는 기종과 통신사를 카톡으로 남겨 주시면 확인해서 안내드립니다."
+            );
+            if (chat.asked.indexOf("재고") === -1) chat.asked.push("재고");
+          }
+        },
+        {
+          q: "방문하면 가격이 바뀌나요?",
+          answer: function () {
+            botSay(
+              "매장 공지에 '기재된 가격으로만 개통, 방문 시 가격 변동 없음'이라고 안내하고 있어요.\n다만 시세는 12월 9일 기준이라 매일 바뀌니, 방문 전에 카톡·전화로 재고와 조건을 한 번 확인해 주세요."
+            );
+            if (chat.asked.indexOf("가격 변동") === -1) chat.asked.push("가격 변동");
+          }
+        }
+      ];
+
+      function askFaq(faq) {
+        userSay(faq.q);
+        faq.answer();
+        refreshSmsLinks();
       }
 
       function refreshSmsLinks() {
@@ -1385,25 +1851,6 @@
         for (var i = 0; i < links.length; i++) {
           links[i].setAttribute("href", smsHref());
         }
-      }
-
-      function copySummary() {
-        var text = buildSummary();
-        var done = function () { botSay("상담 요약을 복사했습니다. 문자나 메모에 붙여넣어 쓰세요."); };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () {
-            botSay("복사 권한이 없어 자동 복사는 되지 않았습니다. 아래 문자 버튼을 이용해 주세요.");
-          });
-        } else {
-          botSay("이 브라우저에서는 자동 복사가 안 됩니다. 아래 문자 버튼을 이용해 주세요.");
-        }
-      }
-
-      function askFaq(faq) {
-        userSay(faq.q);
-        botSay(faq.a);
-        if (chat.asked.indexOf(faq.q) === -1) chat.asked.push(faq.q);
-        refreshSmsLinks();
       }
 
       function renderFaq() {
@@ -1422,18 +1869,20 @@
       function norm(s) { return String(s).replace(/\s+/g, "").toLowerCase(); }
 
       function matchModel(n) {
-        for (var i = 0; i < MODELS.length; i++) {
-          for (var j = 0; j < MODELS[i].keys.length; j++) {
-            if (n.indexOf(MODELS[i].keys[j]) !== -1) return MODELS[i];
-          }
-        }
-        return null;
+        var best = null;
+        var bestLen = 0;
+        MODELS.forEach(function (m) {
+          m.keys.forEach(function (k) {
+            if (n.indexOf(k) !== -1 && k.length > bestLen) { best = m; bestLen = k.length; }
+          });
+        });
+        return best;
       }
 
       function matchCarrier(n) {
-        if (n.indexOf("skt") !== -1 || n.indexOf("에스케이") !== -1 || n === "sk") return "SKT";
+        if (n.indexOf("skt") !== -1 || n.indexOf("에스케이") !== -1 || n.indexOf("sk텔레콤") !== -1) return "SKT";
         if (n.indexOf("kt") !== -1 || n.indexOf("케이티") !== -1) return "KT";
-        if (n.indexOf("lg") !== -1 || n.indexOf("유플러스") !== -1 || n.indexOf("엘지") !== -1) return "LG U+";
+        if (n.indexOf("lgu") !== -1 || n.indexOf("lg") !== -1 || n.indexOf("유플러스") !== -1 || n.indexOf("엘지") !== -1) return "LG";
         return null;
       }
 
@@ -1448,33 +1897,43 @@
         if (!text) return;
         var n = norm(text);
 
-        if (n === "처음" || n === "처음부터" || n === "초기화" || n === "리셋") {
-          resetChat();
-          return;
-        }
+        if (n === "처음" || n === "처음부터" || n === "초기화" || n === "리셋") { resetChat(); return; }
 
         userSay(text);
         var found = [];
 
         var model = matchModel(n);
-        if (model) { chat.model = model; found.push(model.label); }
+        if (model) { chat.model = model; found.push(model.name); }
         var carrier = matchCarrier(n);
-        if (carrier) { chat.carrier = carrier; found.push(carrier); }
+        if (carrier) { chat.carrier = carrier; found.push(CONDITIONS[carrier].key); }
         var type = matchType(n);
-        if (type) { chat.type = type; found.push(type); }
+        if (type) { chat.type = type; found.push(TYPE_SHORT[type]); }
 
         if (!found.length) {
-          botSay("말씀하신 내용을 알아듣지 못했어요.\n기종(갤럭시 S25 울트라 / S25 / 아이폰 16 프로 / 아이폰 16)이나 통신사·가입 유형(번호이동 / 기기변경)을 아래 버튼에서 골라 주세요.");
+          if (n.indexOf("페이백") !== -1) { botSay("페이백은 기기값 0원에 표시 금액을 현금으로 받는 조건이에요. 아래 버튼에서 기종을 골라 주시면 해당 금액을 바로 확인해 드릴게요."); afterPick(); return; }
+          if (n.indexOf("조건") !== -1) {
+            if (chat.carrier) { explainConditions(chat.carrier, chat.type || "번호이동"); }
+            else { botSay("통신사를 먼저 골라 주세요. 고르시면 SKT·KT·LG U+ 조건을 그대로 정리해 드립니다."); askCarrier(); }
+            return;
+          }
+          if (n.indexOf("카톡") !== -1 || n.indexOf("카카오") !== -1) {
+            var b = addMessage("bot", "");
+            b.innerHTML = '<div class="quote-card">카카오채널로 바로 상담하실 수 있어요.' +
+              '<div class="quote-actions"><a class="btn btn-kakao" href="' + KAKAO_PRICE + '" target="_blank" rel="noopener">💬 카카오채널 열기</a></div></div>';
+            scrollBottom();
+            return;
+          }
+          if (n.indexOf("전화") !== -1 || n.indexOf("번호") !== -1) { botSay("매장 전화는 010-3440-1624입니다. 연중무휴 10:00~20:00 상담 가능해요."); return; }
+          if (n.indexOf("시세") !== -1 || n.indexOf("가격") !== -1) { botSay("12월 9일 시세표는 위 '오늘 시세표'에서 통신사·번이/기변별로 보실 수 있어요. 원하시는 기종을 말씀해 주시면 바로 정리해 드릴게요."); afterPick(); return; }
+
+          botSay("말씀을 이해하지 못했어요.\n기종(예: S26U, 플립8, 아18PM)이나 통신사·유형(예: KT 번이)을 아래에서 골라 주세요.");
           afterPick();
           return;
         }
 
         botSay(found.join(" · ") + " 확인했습니다.");
-        if (chat.model && chat.carrier && chat.type) {
-          showQuote();
-        } else {
-          afterPick();
-        }
+        if (chat.model && chat.carrier && chat.type) showQuote();
+        else afterPick();
       }
 
       function resetChat() {
@@ -1488,18 +1947,154 @@
       }
 
       function greet() {
-        botSay("안녕하세요! 광주 든든통신 자동 상담봇입니다. 원하시는 기종이나 궁금한 조건을 골라 주세요.");
+        botSay("안녕하세요, 든든통신 자동 견적봇입니다.\n12월 9일 시세표 그대로, 현금완납가와 개통 조건까지 바로 정리해 드려요.");
         askModel(false);
       }
 
-      var form = $("chatForm");
-      form.addEventListener("submit", function (e) {
+      /* ---------- 상담 폼 ---------- */
+      function initLeadForm() {
+        var form = document.getElementById("leadForm");
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nameEl = document.getElementById("leadName");
+          var phoneEl = document.getElementById("leadPhone");
+          var name = nameEl.value.trim();
+          var phone = phoneEl.value.trim();
+
+          if (!name) { nameEl.focus(); nameEl.style.borderColor = "var(--danger)"; return; }
+          if (!phone) { phoneEl.focus(); phoneEl.style.borderColor = "var(--danger)"; return; }
+          nameEl.style.borderColor = "";
+          phoneEl.style.borderColor = "";
+
+          var model = document.getElementById("leadModel").value.trim();
+          var visit = document.getElementById("leadVisit").value;
+          var note = document.getElementById("leadNote").value.trim();
+
+          var lines = [
+            "[든든통신 상담 신청 · 12/09 시세]",
+            "성함: " + name,
+            "연락처: " + phone,
+            "희망 기종/통신사: " + (model || "-"),
+            "상담 방식: " + visit
+          ];
+          if (note) lines.push("문의사항: " + note);
+          lines.push("", "위 내용으로 오늘 조건 안내 부탁드립니다.");
+
+          var text = lines.join("\n");
+          document.getElementById("resultText").textContent = text;
+          document.getElementById("smsBtn").href = "sms:" + TEL + "?body=" + encodeURIComponent(text);
+          document.getElementById("resultPanel").classList.add("show");
+          document.getElementById("resultPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", function () {
+          var btn = document.getElementById("copyBtn");
+          var text = document.getElementById("resultText").textContent;
+          var reset = function () { btn.textContent = "내용 복사하기"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "복사되었습니다 ✓";
+              setTimeout(reset, 2200);
+            }, function () {
+              btn.textContent = "문자 버튼을 이용해 주세요";
+              setTimeout(reset, 2200);
+            });
+          } else {
+            btn.textContent = "문자 버튼을 이용해 주세요";
+            setTimeout(reset, 2200);
+          }
+        });
+      }
+
+      /* ---------- 공개 API & 이벤트 ---------- */
+      function openQuote(modelId, carrier) {
+        var m = MODELS.filter(function (x) { return x.id === modelId; })[0];
+        if (!m) return;
+        chat.model = m;
+        chat.carrier = carrier || state.carrier;
+        chat.type = state.type;
+        chat.asked = [];
+        logBox().innerHTML = "";
+        document.getElementById("bot").scrollIntoView({ behavior: "smooth", block: "start" });
+        botSay(m.name + (m.mem ? " " + m.mem : "") + " · " + CONDITIONS[chat.carrier].key + " " + TYPE_SHORT[chat.type] + "로 정리해 드릴게요.");
+        showQuote();
+        setChips([
+          { label: "조건 자세히", on: function () { explainConditions(chat.carrier, chat.type); } },
+          { label: "다른 통신사", on: function () { chat.carrier = null; askCarrier(); } },
+          { label: "처음부터", on: function () { resetChat(); } }
+        ]);
+      }
+
+      window.Dundun = {
+        openQuote: openQuote,
+        quoteOf: quoteOf,
+        priceOf: function (modelId, carrier, type) { return PRICES[modelId][carrier][TYPE_KEYS[type]]; },
+        models: MODELS,
+        conditions: CONDITIONS
+      };
+
+      document.querySelectorAll("#carrierTabs .seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#carrierTabs .seg-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          state.carrier = btn.dataset.carrier;
+          renderCondBrief();
+          renderPriceList();
+        });
+      });
+
+      document.querySelectorAll("#typeTabs .seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#typeTabs .seg-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          state.type = btn.dataset.type;
+          renderCondBrief();
+          renderPriceList();
+        });
+      });
+
+      document.getElementById("priceList").addEventListener("click", function (e) {
+        var row = e.target.closest(".price-row");
+        if (!row) return;
+        openQuote(row.dataset.model);
+      });
+
+      document.getElementById("compareGrid").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-carrier]");
+        if (!btn) return;
+        openQuote(btn.dataset.model, btn.dataset.carrier);
+      });
+
+      document.getElementById("cmpModel").addEventListener("change", renderCompare);
+      document.getElementById("cmpType").addEventListener("change", renderCompare);
+
+      document.getElementById("chatForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var input = $("chatInput");
+        var input = document.getElementById("chatInput");
         handleText(input.value);
         input.value = "";
       });
 
+      /* 초기화 */
+      var cmpSel = document.getElementById("cmpModel");
+      cmpSel.innerHTML = MODELS.map(function (m) {
+        return '<option value="' + m.id + '">' + m.name + (m.mem ? " " + m.mem : "") + '</option>';
+      }).join("");
+      cmpSel.value = "s26u";
+
+      renderConditions();
+      renderCondBrief();
+      renderPriceList();
+      renderCompare();
+      initLeadForm();
       renderFaq();
       greet();
     })();

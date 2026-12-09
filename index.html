@@ -1312,8 +1312,12 @@
           </datalist>
         </div>
         <div class="field">
-          <label for="leadWhen">방문 희망 시간</label>
-          <input id="leadWhen" type="datetime-local" />
+          <label for="leadDate">방문 희망 날짜</label>
+          <input id="leadDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="leadTime">방문 희망 시간</label>
+          <select id="leadTime"></select>
           <p class="field-hint">연중무휴 10:00~20:00 · 비워 두셔도 됩니다.</p>
         </div>
         <div class="field">
@@ -2105,14 +2109,33 @@
       }
 
       /* ---------- 방문 예약 ---------- */
-      function formatVisitWhen(v) {
-        if (!v) return "";
-        var d = new Date(v);
-        if (isNaN(d.getTime())) return v;
-        var days = ["일", "월", "화", "수", "목", "금", "토"];
-        var hh = ("0" + d.getHours()).slice(-2);
-        var mm = ("0" + d.getMinutes()).slice(-2);
-        return (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + days[d.getDay()] + ") " + hh + ":" + mm;
+      function formatVisitWhen(dateVal, timeVal) {
+        var out = "";
+        if (dateVal) {
+          var d = new Date(dateVal + "T00:00:00");
+          if (!isNaN(d.getTime())) {
+            var days = ["일", "월", "화", "수", "목", "금", "토"];
+            out = (d.getMonth() + 1) + "월 " + d.getDate() + "일(" + days[d.getDay()] + ")";
+          } else {
+            out = dateVal;
+          }
+        }
+        if (timeVal) out = (out ? out + " " : "") + timeVal;
+        return out;
+      }
+
+      function initVisitTime() {
+        var sel = document.getElementById("leadTime");
+        if (!sel) return;
+        var opts = ['<option value="">시간 선택 (선택)</option>'];
+        for (var h = 10; h <= 19; h++) {
+          for (var m = 0; m < 60; m += 30) {
+            var hh = ("0" + h).slice(-2);
+            var mm = ("0" + m).slice(-2);
+            opts.push('<option value="' + hh + ":" + mm + '">' + hh + ":" + mm + "</option>");
+          }
+        }
+        sel.innerHTML = opts.join("");
       }
 
       function initLeadForm() {
@@ -2131,7 +2154,7 @@
 
           var model = document.getElementById("leadModel").value.trim();
           var color = document.getElementById("leadColor").value.trim();
-          var when = formatVisitWhen(document.getElementById("leadWhen").value);
+          var when = formatVisitWhen(document.getElementById("leadDate").value, document.getElementById("leadTime").value);
           var visit = document.getElementById("leadVisit").value;
           var note = document.getElementById("leadNote").value.trim();
 
@@ -2485,6 +2508,7 @@
       drawSheet();
       initSheetExport();
       initLeadForm();
+      initVisitTime();
       renderFaq();
       greet();
     })();

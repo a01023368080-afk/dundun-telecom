@@ -1236,9 +1236,22 @@
       background: var(--accent-soft);
       z-index: 0;
     }
-    .stats-rank span, .stats-rank em { position: relative; z-index: 1; }
-    .stats-rank span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .stats-rank em { flex: 0 0 auto; font-style: normal; font-weight: 900; color: var(--accent-text); }
+    .stats-rank-name {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stats-rank em {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      font-style: normal;
+      font-weight: 900;
+      color: var(--accent-text);
+    }
     .stats-meta { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-sub); }
 
     .am-card {
@@ -3157,7 +3170,7 @@
             var w = Math.max(6, Math.round(((Number(t.count) || 0) / topMax) * 100));
             html += '<div class="stats-rank">' +
               '<span class="stats-rank-fill" style="width:' + w + '%"></span>' +
-              '<span>' + (i + 1) + '. ' + escAttr(t.name) + '</span>' +
+              '<span class="stats-rank-name">' + (i + 1) + '. ' + escAttr(t.name) + '</span>' +
               '<em>' + statsNum(t.count) + '회</em>' +
             '</div>';
           });

@@ -1155,6 +1155,92 @@
       font-weight: 700;
       line-height: 1.55;
     }
+    /* ---------- 관리자 접속 & 인기 통계 ---------- */
+    .stats-box { margin-top: 12px; }
+    .stats-empty { padding: 12px; font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
+    .stats-kpi {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .stats-kpi-card {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .stats-kpi-card b {
+      display: block;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stats-kpi-card span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+    .stats-block { margin-top: 14px; }
+    .stats-lbl { margin-bottom: 8px; font-size: 12px; font-weight: 900; color: var(--text-sub); }
+    .stats-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 118px;
+      padding: 8px 6px 6px;
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .stats-bar-col {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 3px;
+    }
+    .stats-bar-num { font-size: 10.5px; font-weight: 900; color: var(--text-sub); }
+    .stats-bar {
+      width: 100%;
+      max-width: 24px;
+      min-height: 4px;
+      border-radius: 5px 5px 0 0;
+      background: var(--accent);
+    }
+    .stats-bar.is-today { background: var(--success); }
+    .stats-bar-day { font-size: 9.5px; font-weight: 700; color: var(--text-sub); letter-spacing: -0.03em; }
+    .stats-ranks { display: flex; flex-direction: column; gap: 6px; }
+    .stats-rank {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12.5px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+    .stats-rank-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--accent-soft);
+      z-index: 0;
+    }
+    .stats-rank span, .stats-rank em { position: relative; z-index: 1; }
+    .stats-rank span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stats-rank em { flex: 0 0 auto; font-style: normal; font-weight: 900; color: var(--accent-text); }
+    .stats-meta { margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-sub); }
+
     .am-card {
       margin-top: 12px;
       padding: 12px;
@@ -1631,6 +1717,16 @@
         </div>
 
         <div id="adminEditor" class="hide">
+          <div class="admin-sec" style="margin-top:0;">
+            <div class="admin-sec-title">
+              <span>📊 접속 &amp; 인기 통계</span>
+              <button type="button" class="admin-btn ghost small" id="statsRefresh">🔄 새로고침</button>
+            </div>
+            <div id="statsBox" class="stats-box">
+              <p class="stats-empty">통계를 불러오는 중…</p>
+            </div>
+          </div>
+
           <div class="admin-sec">
             <div class="admin-sec-title">1. 시세 기준일 <small>예: 2026.12.10</small></div>
             <div class="admin-field">
@@ -1945,6 +2041,52 @@
       }
       var LAST_SAVED = "";
 
+      /* ---------- 접속·기종 클릭 통계 (실패해도 화면에는 영향 없음) ---------- */
+      function trackSend(payload) {
+        if (!API_URL) return;
+        var body = JSON.stringify(payload);
+        try {
+          if (navigator.sendBeacon) {
+            var blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+            if (navigator.sendBeacon(API_URL, blob)) return;
+          }
+        } catch (e) { /* 아래 fetch로 다시 시도 */ }
+        try {
+          fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: body,
+            keepalive: true,
+            redirect: "follow"
+          }).catch(function () { /* 통계 실패는 조용히 무시 */ });
+        } catch (e) { /* 통계 실패는 조용히 무시 */ }
+      }
+
+      function modelNameOf(modelId) {
+        var m = MODELS.filter(function (x) { return x.id === modelId; })[0];
+        return m ? m.name : "";
+      }
+
+      /* 방문자 수: 관리자 화면(#admin)으로 연 경우와 같은 탭에서 이미 센 경우는 빼고 하루 한 번만 */
+      function trackVisit() {
+        try {
+          if (location.hash === "#admin") return;
+          if (sessionStorage.getItem("dd_visit_sent")) return;
+          sessionStorage.setItem("dd_visit_sent", "1");
+        } catch (e) { /* 저장소를 못 쓰면 그대로 집계 */ }
+        trackSend({ action: "track", type: "visit" });
+      }
+
+      function trackModel(modelId) {
+        var name = modelNameOf(modelId);
+        if (!name) return;
+        trackSend({ action: "track", type: "model", model: name });
+      }
+
+      function trackConsult(modelId) {
+        trackSend({ action: "track", type: "consult", model: modelNameOf(modelId) });
+      }
+
       var state = { carrier: "SKT", type: "번호이동" };
 
       function won(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
@@ -2173,6 +2315,7 @@
       function pickModel(m) {
         userSay(m.name);
         chat.model = m;
+        trackModel(m.id);
         botSay(m.name + (m.mem ? " " + m.mem : "") + " 보시는군요.");
         afterPick();
       }
@@ -2410,7 +2553,7 @@
         var found = [];
 
         var model = matchModel(n);
-        if (model) { chat.model = model; found.push(model.name); }
+        if (model) { chat.model = model; found.push(model.name); trackModel(model.id); }
         var carrier = matchCarrier(n);
         if (carrier) { chat.carrier = carrier; found.push(CONDITIONS[carrier].key); }
         var type = matchType(n);
@@ -2584,6 +2727,7 @@
           if (!phone) { phoneEl.focus(); phoneEl.style.borderColor = "var(--danger)"; return; }
           nameEl.style.borderColor = "";
           phoneEl.style.borderColor = "";
+          trackConsult(document.getElementById("leadModel").value);
 
           var m = modelById(document.getElementById("leadModel").value);
           var model = m ? modelLabel(m) : "기타 / 상담";
@@ -2929,6 +3073,7 @@
       document.getElementById("priceList").addEventListener("click", function (e) {
         var row = e.target.closest(".price-row");
         if (!row) return;
+        trackModel(row.dataset.model);
         openQuote(row.dataset.model);
       });
 
@@ -2963,6 +3108,83 @@
         }).then(function (r) { return r.json(); });
       }
 
+      /* ---------- 관리자: 접속 & 인기 통계 ---------- */
+      function statsNum(n) { return (Number(n) || 0).toLocaleString("ko-KR"); }
+
+      function statsTime(iso) {
+        if (!iso) return "";
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var pad = pad2;
+        return (d.getMonth() + 1) + "/" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
+      function renderStats(stats) {
+        var box = $("statsBox");
+        if (!box) return;
+        if (!stats) {
+          box.innerHTML = '<p class="stats-empty">통계를 불러오지 못했습니다. 🔄 새로고침을 한 번 눌러 주세요.</p>';
+          return;
+        }
+        var html = '<div class="stats-kpi">' +
+          '<div class="stats-kpi-card"><b>' + statsNum(stats.today) + '</b><span>오늘 방문자</span></div>' +
+          '<div class="stats-kpi-card"><b>' + statsNum(stats.total) + '</b><span>누적 방문자</span></div>' +
+          '<div class="stats-kpi-card"><b>' + statsNum(stats.consultToday) + '</b><span>예약 문의 클릭 (오늘)</span></div>' +
+          '<div class="stats-kpi-card"><b>' + statsNum(stats.consultTotal) + '</b><span>예약 문의 클릭 (누적)</span></div>' +
+        '</div>';
+
+        var days = stats.recentDays || [];
+        var max = 1;
+        days.forEach(function (d) { if ((Number(d.count) || 0) > max) max = Number(d.count) || 0; });
+        html += '<div class="stats-block"><div class="stats-lbl">최근 7일 일별 방문자</div><div class="stats-bars">';
+        days.forEach(function (d, i) {
+          var c = Number(d.count) || 0;
+          var h = Math.max(4, Math.round((c / max) * 76));
+          html += '<div class="stats-bar-col">' +
+            '<span class="stats-bar-num">' + c + '</span>' +
+            '<span class="stats-bar' + (i === days.length - 1 ? ' is-today' : '') + '" style="height:' + h + 'px"></span>' +
+            '<span class="stats-bar-day">' + String(d.date || "").slice(5).replace("-", "/") + '</span>' +
+          '</div>';
+        });
+        html += '</div></div>';
+
+        var tops = stats.topModels || [];
+        html += '<div class="stats-block"><div class="stats-lbl">인기 기종 TOP ' + (tops.length ? tops.length : 5) + ' <span style="font-weight:700;">· 클릭 수 기준</span></div>';
+        if (tops.length) {
+          var topMax = Math.max(1, Number(tops[0].count) || 1);
+          html += '<div class="stats-ranks">';
+          tops.forEach(function (t, i) {
+            var w = Math.max(6, Math.round(((Number(t.count) || 0) / topMax) * 100));
+            html += '<div class="stats-rank">' +
+              '<span class="stats-rank-fill" style="width:' + w + '%"></span>' +
+              '<span>' + (i + 1) + '. ' + escAttr(t.name) + '</span>' +
+              '<em>' + statsNum(t.count) + '회</em>' +
+            '</div>';
+          });
+          html += '</div>';
+        } else {
+          html += '<p class="stats-empty" style="padding:0;">아직 기종 클릭 기록이 없습니다.</p>';
+        }
+        html += '</div>';
+
+        var stamp = statsTime(stats.updatedAt);
+        if (stamp) html += '<p class="stats-meta">마지막 집계 ' + stamp + ' 기준</p>';
+        box.innerHTML = html;
+      }
+
+      function loadAdminStats() {
+        if (!adminPw) return;
+        var btn = $("statsRefresh");
+        if (btn) btn.disabled = true;
+        postApi({ password: adminPw, verify: true }).then(function (res) {
+          if (btn) btn.disabled = false;
+          renderStats(res && res.ok ? (res.stats || null) : null);
+        }).catch(function () {
+          if (btn) btn.disabled = false;
+          renderStats(null);
+        });
+      }
+
       function openAdminPanel() {
         var modal = $("adminModal");
         if (!modal) return;
@@ -2973,6 +3195,7 @@
           $("adminEditor").classList.remove("hide");
           $("adminFoot").classList.remove("hide");
           buildAdminEditor();
+          loadAdminStats();
         } else {
           $("adminLogin").classList.remove("hide");
           $("adminEditor").classList.add("hide");
@@ -3002,6 +3225,7 @@
             $("adminLogin").classList.add("hide");
             $("adminEditor").classList.remove("hide");
             $("adminFoot").classList.remove("hide");
+            renderStats(res.stats || null);
             buildAdminEditor();
           } else {
             adminMsg("adminStatus", (res && res.error) || "비밀번호가 틀렸습니다.", "err");
@@ -3268,6 +3492,7 @@
         if ($("adminLoginBtn")) $("adminLoginBtn").addEventListener("click", adminLoginSubmit);
         if ($("adminPw")) $("adminPw").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); adminLoginSubmit(); } });
         if ($("adminSave")) $("adminSave").addEventListener("click", saveAdmin);
+        if ($("statsRefresh")) $("statsRefresh").addEventListener("click", loadAdminStats);
         if ($("adminAddModel")) $("adminAddModel").addEventListener("click", function () {
           syncAdminDraft();
           var id = "n" + Date.now().toString(36);
@@ -3339,6 +3564,7 @@
       renderFaq();
       greet();
       initAdmin();
+      trackVisit();
       loadRemote();
       /* 1분마다 최신 시세 확인 (화면을 보고 있을 때만) */
       setInterval(function () {

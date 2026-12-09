@@ -1775,7 +1775,7 @@
             '<p class="quote-note">' +
               (q.available
                 ? '요금제 ' + q.plan.months + '개월 + 부가서비스 유지 기간 기준 합계입니다. 요금제·부가 요금은 별도 청구.' +
-                  (q.unknown.length ? ' ' + q.unknown.join("·") + '는 기종별 금액이 달라 계산에서 뺐습니다.' : '')
+                  (q.unknown.length ? ' ' + q.unknown.join("·") + ' 금액은 기종별로 달라 계산에서 제외했습니다.' : '')
                 : '오늘 시세표 기준 ' + pv.tag + ' 상태입니다.') +
             '</p>' +
             '<p class="quote-cta">재고·추가금까지 확정은 카톡이나 전화가 가장 빠릅니다.</p>' +

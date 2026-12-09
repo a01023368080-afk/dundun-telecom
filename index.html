@@ -861,78 +861,6 @@
       padding: 11px 12px;
     }
 
-    /* 통신사 비교 */
-    .compare-grid { display: grid; gap: 10px; margin-top: 12px; }
-
-    @media (min-width: 760px) {
-      .compare-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .compare-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .compare-card.best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-    .compare-card.dim { background: var(--surface-2); }
-
-    .cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .cmp-carrier { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
-    .cmp-badge {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--accent-text);
-      background: var(--accent-soft);
-      border-radius: 999px;
-      padding: 3px 7px;
-      white-space: nowrap;
-    }
-
-    .cmp-device {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .cmp-device small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 700; color: var(--text-sub); }
-    .cmp-device.payback { color: var(--success); }
-    .cmp-device.muted { font-size: 16px; color: var(--text-sub); }
-
-    .cmp-meta { font-size: 11.5px; color: var(--text-sub); line-height: 1.45; }
-
-    .cmp-lines { display: grid; gap: 0; }
-    .cmp-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      padding: 5px 0;
-      border-top: 1px dashed var(--border);
-    }
-    .cmp-line span { color: var(--text-sub); }
-    .cmp-line b { font-weight: 700; }
-
-    .cmp-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .cmp-total b { font-size: 16px; letter-spacing: -0.02em; }
-    .compare-card.best .cmp-total b { color: var(--accent-text); }
-
-    .cmp-foot { margin-top: auto; }
-    .cmp-foot .btn { width: 100%; }
-    .cmp-note { font-size: 10.5px; color: var(--text-sub); line-height: 1.45; }
-
     /* 폼 */
     .form-grid { display: grid; gap: 12px; }
 
@@ -1107,10 +1035,9 @@
     <nav class="quick-nav" aria-label="페이지 바로가기">
       <a href="#price">오늘 시세표</a>
       <a href="#sheet">전체 시세 한눈에</a>
+      <a href="#consult">방문 예약</a>
       <a href="#bot">30초 자동 견적</a>
       <a href="#cond">개통 조건</a>
-      <a href="#compare">통신사 비교</a>
-      <a href="#consult">방문 예약</a>
       <a href="#store">매장 안내</a>
     </nav>
 
@@ -1190,6 +1117,92 @@
       </p>
     </section>
 
+    <section class="section" id="consult">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">방문 예약 · 재고·색상 미리 확인</p>
+          <h2 class="section-title">방문 예약 신청</h2>
+          <p class="section-sub">기종·희망 색상·방문 시간을 적어 주시면 매장에서 미리 준비해 두고, 문자로 바로 보내실 수 있게 정리해 드립니다.</p>
+        </div>
+      </div>
+
+      <form class="form-grid" id="leadForm" novalidate>
+        <div class="field">
+          <label for="leadName">성함</label>
+          <input id="leadName" type="text" placeholder="예: 홍길동" required />
+        </div>
+        <div class="field">
+          <label for="leadPhone">연락처</label>
+          <input id="leadPhone" type="tel" placeholder="010-1234-5678" required />
+        </div>
+        <div class="field">
+          <label for="leadModel">희망 기종</label>
+          <select id="leadModel"></select>
+          <p class="field-hint">기종을 고르면 그 모델의 공식 출시 색상만 색상 칸에 나옵니다.</p>
+        </div>
+        <div class="field">
+          <label for="leadColor">희망 색상</label>
+          <select id="leadColor" disabled>
+            <option value="">기종을 먼저 선택해 주세요</option>
+          </select>
+          <p class="field-hint" id="leadColorHint">선택한 기종의 공식 출시 색상입니다.</p>
+        </div>
+        <div class="field">
+          <label for="leadCarrier">희망 통신사</label>
+          <select id="leadCarrier">
+            <option value="">상관없음 / 상담</option>
+            <option value="SKT">SKT</option>
+            <option value="KT">KT</option>
+            <option value="LG U+">LG U+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="leadType">가입 유형</label>
+          <select id="leadType">
+            <option value="">상관없음 / 상담</option>
+            <option value="번호이동">번호이동 (번이)</option>
+            <option value="기기변경">기기변경 (기변)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="leadDate">방문 희망 날짜</label>
+          <input id="leadDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="leadTime">방문 희망 시간</label>
+          <select id="leadTime"></select>
+          <p class="field-hint">연중무휴 10:00~20:00 · 비워 두셔도 됩니다.</p>
+        </div>
+        <div class="field">
+          <label for="leadVisit">방문 방식</label>
+          <select id="leadVisit">
+            <option value="매장 방문 (당일 개통)">매장 방문 (당일 개통)</option>
+            <option value="전화·문자로 먼저 상담">전화·문자로 먼저 상담</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="leadNote">문의사항 (선택)</label>
+          <textarea id="leadNote" placeholder="인터넷·가족 결합 여부, 원하는 색상, 기존에 쓰던 요금제 등"></textarea>
+        </div>
+        <div class="field-full">
+          <button type="submit" class="btn btn-primary btn-block">방문 예약 내용 정리하기</button>
+          <p class="field-hint" style="margin-top:6px;">입력한 내용은 서버로 전송되지 않습니다. 다음 단계에서 문자·카톡·전화로 매장에 바로 보낼 수 있게 정리해 드립니다.</p>
+        </div>
+      </form>
+
+      <div class="result-panel" id="resultPanel" aria-live="polite">
+        <div class="result-title">방문 예약 내용이 정리되었습니다</div>
+        <div class="result-sub">아래 내용을 문자로 보내시거나 전화로 그대로 말씀하시면 됩니다.</div>
+        <div class="result-pre" id="resultText"></div>
+        <div class="result-actions">
+          <a class="btn btn-primary btn-block" id="smsBtn" href="sms:010-3440-1624">💬 문자로 보내기</a>
+          <a class="btn btn-success btn-block" id="telBtn" href="tel:010-3440-1624">📞 전화 걸기</a>
+          <a class="btn btn-kakao btn-block result-wide" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널로 상담</a>
+          <button type="button" class="btn btn-secondary btn-block result-wide" id="copyBtn">내용 복사하기</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="bot">
       <div class="section-head">
         <div>
@@ -1237,116 +1250,6 @@
         요금제와 부가서비스 요금은 기기값과 별도로 청구됩니다. 유지 기간이 지나면 해지·변경할 수 있고, 해지 시 남은 기간 요금이 청구될 수 있습니다.
         통신사별 공통지원금·요금제·부가서비스·제휴카드 상세는
         <a href="https://pf.kakao.com/_RWkAX/112582522" target="_blank" rel="noopener" style="color:var(--accent-text);font-weight:800;">카카오채널 안내 페이지</a>에서 확인하실 수 있습니다.
-      </div>
-    </section>
-
-    <section class="section" id="compare">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">같은 기종, 세 통신사</p>
-          <h2 class="section-title">통신사별 총지출 비교</h2>
-          <p class="section-sub">기기값 + 요금제 6개월 + 부가서비스까지, 조건 유지 기간에 실제로 나가는 돈으로 비교합니다.</p>
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="field">
-          <label for="cmpModel">기종</label>
-          <select id="cmpModel"></select>
-        </div>
-        <div class="field">
-          <label for="cmpType">가입 유형</label>
-          <select id="cmpType">
-            <option value="번호이동">번호이동 (번이)</option>
-            <option value="기기변경">기기변경 (기변)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="compare-grid" id="compareGrid"></div>
-
-      <ul class="fine-print">
-        <li>요금제는 6개월 유지 기준으로 계산했습니다.</li>
-        <li>부가서비스는 <strong>금액이 공개된 항목만</strong> 더했습니다. 파손보험·폰교체패스는 기종별 금액이 달라 계산에서 빠져 있습니다.</li>
-        <li>미성년자·카드 미발급 등 추가금은 고객님 상황에 따라 달라져 계산에 넣지 않았습니다.</li>
-      </ul>
-    </section>
-
-    <section class="section" id="consult">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">방문 예약 · 재고·색상 미리 확인</p>
-          <h2 class="section-title">방문 예약 신청</h2>
-          <p class="section-sub">기종·희망 색상·방문 시간을 적어 주시면 매장에서 미리 준비해 두고, 문자로 바로 보내실 수 있게 정리해 드립니다.</p>
-        </div>
-      </div>
-
-      <form class="form-grid" id="leadForm" novalidate>
-        <div class="field">
-          <label for="leadName">성함</label>
-          <input id="leadName" type="text" placeholder="예: 홍길동" required />
-        </div>
-        <div class="field">
-          <label for="leadPhone">연락처</label>
-          <input id="leadPhone" type="tel" placeholder="010-1234-5678" required />
-        </div>
-        <div class="field">
-          <label for="leadModel">희망 기종 / 통신사</label>
-          <input id="leadModel" type="text" value="갤럭시 S26 울트라 256GB · SKT 번이" />
-        </div>
-        <div class="field">
-          <label for="leadColor">희망 색상</label>
-          <input id="leadColor" type="text" list="colorList" placeholder="예: 블랙 / 화이트 / 내추럴" />
-          <datalist id="colorList">
-            <option value="블랙"></option>
-            <option value="화이트"></option>
-            <option value="실버"></option>
-            <option value="그레이"></option>
-            <option value="네이비"></option>
-            <option value="블루"></option>
-            <option value="라벤더"></option>
-            <option value="민트"></option>
-            <option value="핑크"></option>
-            <option value="내추럴"></option>
-            <option value="데저트 티타늄"></option>
-          </datalist>
-        </div>
-        <div class="field">
-          <label for="leadDate">방문 희망 날짜</label>
-          <input id="leadDate" type="date" />
-        </div>
-        <div class="field">
-          <label for="leadTime">방문 희망 시간</label>
-          <select id="leadTime"></select>
-          <p class="field-hint">연중무휴 10:00~20:00 · 비워 두셔도 됩니다.</p>
-        </div>
-        <div class="field">
-          <label for="leadVisit">방문 방식</label>
-          <select id="leadVisit">
-            <option value="매장 방문 (당일 개통)">매장 방문 (당일 개통)</option>
-            <option value="전화·문자로 먼저 상담">전화·문자로 먼저 상담</option>
-          </select>
-        </div>
-        <div class="field field-full">
-          <label for="leadNote">문의사항 (선택)</label>
-          <textarea id="leadNote" placeholder="인터넷·가족 결합 여부, 원하는 색상, 기존에 쓰던 요금제 등"></textarea>
-        </div>
-        <div class="field-full">
-          <button type="submit" class="btn btn-primary btn-block">방문 예약 내용 정리하기</button>
-          <p class="field-hint" style="margin-top:6px;">입력한 내용은 서버로 전송되지 않습니다. 다음 단계에서 문자·카톡·전화로 매장에 바로 보낼 수 있게 정리해 드립니다.</p>
-        </div>
-      </form>
-
-      <div class="result-panel" id="resultPanel" aria-live="polite">
-        <div class="result-title">방문 예약 내용이 정리되었습니다</div>
-        <div class="result-sub">아래 내용을 문자로 보내시거나 전화로 그대로 말씀하시면 됩니다.</div>
-        <div class="result-pre" id="resultText"></div>
-        <div class="result-actions">
-          <a class="btn btn-primary btn-block" id="smsBtn" href="sms:010-3440-1624">💬 문자로 보내기</a>
-          <a class="btn btn-success btn-block" id="telBtn" href="tel:010-3440-1624">📞 전화 걸기</a>
-          <a class="btn btn-kakao btn-block result-wide" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">💬 카카오채널로 상담</a>
-          <button type="button" class="btn btn-secondary btn-block result-wide" id="copyBtn">내용 복사하기</button>
-        </div>
       </div>
     </section>
 
@@ -1673,75 +1576,6 @@
         }).join("");
       }
 
-      /* ---------- 통신사 비교 ---------- */
-      function renderCompare() {
-        var modelId = document.getElementById("cmpModel").value;
-        var type = document.getElementById("cmpType").value;
-        var model = MODELS.filter(function (m) { return m.id === modelId; })[0];
-        var grid = document.getElementById("compareGrid");
-
-        var rows = CARRIERS.map(function (carrier) {
-          var q = quoteOf(modelId, carrier, type);
-          var pv = priceView(q.raw);
-          return { carrier: carrier, q: q, pv: pv };
-        });
-
-        var bestTotal = null;
-        rows.forEach(function (r) {
-          if (r.q.available && (bestTotal === null || r.q.total < bestTotal)) bestTotal = r.q.total;
-        });
-
-        grid.innerHTML = rows.map(function (r) {
-          var c = CONDITIONS[r.carrier];
-          var isBest = r.q.available && bestTotal !== null && r.q.total === bestTotal;
-
-          var deviceBlock;
-          if (!r.q.available) {
-            deviceBlock = '<div class="cmp-device muted">' + r.pv.big + '<small>' + r.pv.tag + '</small></div>';
-          } else if (r.q.raw < 0) {
-            deviceBlock = '<div class="cmp-device payback"><span class="pr-payback">페이백</span>' + r.pv.big + r.pv.unit + '</div>';
-          } else {
-            deviceBlock = '<div class="cmp-device">' + r.pv.big + r.pv.unit + '<small>현금완납</small></div>';
-          }
-
-          var lines = '';
-          if (r.q.available) {
-            lines =
-              '<div class="cmp-lines">' +
-                '<div class="cmp-line"><span>기기 ' + (r.q.raw < 0 ? '페이백' : '현금완납') + '</span><b>' + won(r.q.device) + '</b></div>' +
-                '<div class="cmp-line"><span>요금제 ' + r.q.plan.months + '개월</span><b>' + won(r.q.planTotal) + '</b></div>' +
-                '<div class="cmp-line"><span>부가서비스</span><b>' + won(r.q.addons) + '</b></div>' +
-              '</div>' +
-              '<div class="cmp-total"><span>조건 유지 총지출</span><b>' + won(r.q.total) + '</b></div>';
-          } else {
-            lines = '<div class="cmp-total"><span>오늘 조건</span><b>' + (r.pv.kind === "soldout" ? "재고 소진" : "시세표에 없음") + '</b></div>';
-          }
-
-          var note = r.q.unknown.length
-            ? r.q.unknown.join("·") + " 금액은 기종별 상이로 제외"
-            : "공개 금액 전액 반영";
-
-          return '<div class="compare-card' + (isBest ? ' best' : '') + (r.q.available ? '' : ' dim') + '">' +
-            '<div class="cmp-head">' +
-              '<span class="cmp-carrier"><span class="carrier-dot ' + c.tone + '"></span>' + c.key + '</span>' +
-              (isBest ? '<span class="cmp-badge">조건 최저</span>' : '') +
-            '</div>' +
-            deviceBlock +
-            '<div class="cmp-meta">' + r.q.plan.label + ' · ' + r.q.plan.months + '개월 + 부가 ' + c.addons.length + '종</div>' +
-            lines +
-            '<div class="cmp-note">' + note + '</div>' +
-            '<div class="cmp-foot">' +
-              (r.pv.kind === "ask"
-                ? '<div class="cmp-note">12/9 시세표에 없는 조합입니다. 카톡으로 문의해 주세요.</div>'
-                : '<button type="button" class="btn btn-secondary btn-sm" data-carrier="' + r.carrier + '" data-model="' + modelId + '">' +
-                    (r.q.available ? '이 조건으로 견적' : '카톡으로 문의') +
-                  '</button>') +
-            '</div>' +
-          '</div>';
-        }).join("");
-      }
-
-      /* ---------- 챗봇 ---------- */
       var chat = { model: null, carrier: null, type: null, step: "model", asked: [] };
 
       function $(id) { return document.getElementById(id); }
@@ -1851,7 +1685,6 @@
         lines.push("통신사/유형: " + (chat.carrier ? CONDITIONS[chat.carrier].key : "미선택") + " / " + (chat.type || "미선택"));
         if (q && q.available) {
           lines.push("표시가: " + (q.raw < 0 ? manText(q.raw) + "원 페이백" : priceShort(q.raw) + " 현금완납"));
-          lines.push("조건 유지 총지출: " + won(q.total) + " (요금제 " + q.plan.months + "개월 + 부가 " + CONDITIONS[chat.carrier].addons.length + "종)");
         } else if (q) {
           lines.push("표시가: " + priceView(q.raw).tag);
         }
@@ -1895,13 +1728,10 @@
               return a.name + (a.price === null || a.price === undefined ? "(" + (a.priceNote || "금액 상이") + ")" : " " + won(a.price)) + " " + a.months + "개월";
             }).join("<br>") + '</b></div>' +
             '<div class="quote-row"><span>추가금</span><b>' + c.extraShort.join(" · ") + '</b></div>' +
-            (q.available
-              ? '<div class="quote-row total"><span>조건 유지 총지출</span><b>' + won(q.total) + '</b></div>'
-              : '') +
             '<p class="quote-note">' +
               (q.available
-                ? '요금제 ' + q.plan.months + '개월 + 부가서비스 유지 기간 기준 합계입니다. 요금제·부가 요금은 별도 청구.' +
-                  (q.unknown.length ? ' ' + q.unknown.join("·") + ' 금액은 기종별로 달라 계산에서 제외했습니다.' : '')
+                ? '표시가는 기기 현금완납가(페이백) 기준입니다. 요금제·부가서비스는 아래 유지 조건대로 별도 청구됩니다.' +
+                  (q.unknown.length ? ' ' + q.unknown.join("·") + ' 금액은 기종별로 달라 표시하지 않았습니다.' : '')
                 : '오늘 시세표 기준 ' + pv.tag + ' 상태입니다.') +
             '</p>' +
             '<p class="quote-cta">재고·추가금까지 확정은 카톡이나 전화가 가장 빠릅니다.</p>' +
@@ -2138,7 +1968,80 @@
         sel.innerHTML = opts.join("");
       }
 
+      /* ---------- 기종별 공식 출시 색상 ---------- */
+      /* 각 모델의 제조사 공식 출시 색상만 넣었습니다. 괄호 표시는 삼성닷컴·삼성 강남 전용 자급제 색상입니다. */
+      var MODEL_COLORS = {
+        s26: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
+        s26p: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
+        s26u: ["블랙", "화이트", "스카이 블루", "코발트 바이올렛", "핑크 골드 (삼성닷컴 전용)", "실버 쉐도우 (삼성닷컴 전용)"],
+        flip8: ["그라파이트", "크림", "핑크", "민트 (삼성닷컴 전용)"],
+        fold8w: ["그라파이트", "크림", "라벤더", "피스타치오 (삼성닷컴 전용)"],
+        fold8u: ["그라파이트", "크림", "바이올렛 쉐도우", "그린 쉐도우 (삼성닷컴 전용)"],
+        ip17: ["블랙", "화이트", "미스트 블루", "세이지", "라벤더"],
+        ip17p: ["실버", "딥 블루", "코스믹 오렌지"],
+        ip18p: ["블랙", "실버", "글레이셔", "버건디"],
+        ip18pm: ["블랙", "실버", "글레이셔", "버건디"]
+      };
+
+      function modelById(id) {
+        return MODELS.filter(function (m) { return m.id === id; })[0] || null;
+      }
+
+      function modelLabel(m) {
+        return m.name + (m.mem ? " " + m.mem : "");
+      }
+
+      function fillColorSelect(modelId) {
+        var colorSel = document.getElementById("leadColor");
+        var hint = document.getElementById("leadColorHint");
+        var m = modelById(modelId);
+        if (!colorSel) return;
+        if (modelId === "etc") {
+          colorSel.innerHTML = '<option value="기타 / 매장 상담 시 확인">기타 / 매장 상담 시 확인</option>';
+          colorSel.disabled = false;
+          if (hint) hint.textContent = "기종을 정하지 않으셨습니다. 매장에서 색상 확인 후 안내해 드립니다.";
+          return;
+        }
+        if (!m) {
+          colorSel.innerHTML = '<option value="">기종을 먼저 선택해 주세요</option>';
+          colorSel.disabled = true;
+          if (hint) hint.textContent = "선택한 기종의 공식 출시 색상입니다.";
+          return;
+        }
+        var opts = ['<option value="">색상 선택 (선택)</option>'];
+        (MODEL_COLORS[m.id] || []).forEach(function (c) {
+          opts.push('<option value="' + c + '">' + c + '</option>');
+        });
+        opts.push('<option value="기타 / 매장 상담 시 확인">기타 / 매장 상담 시 확인</option>');
+        colorSel.innerHTML = opts.join("");
+        colorSel.disabled = false;
+        if (hint) hint.textContent = m.name + " 공식 출시 색상만 표시됩니다.";
+      }
+
+      function selectLeadModel(modelId) {
+        var sel = document.getElementById("leadModel");
+        if (!sel) return;
+        var m = modelById(modelId);
+        if (!m) return;
+        sel.value = m.id;
+        fillColorSelect(m.id);
+      }
+
+      function initLeadModel() {
+        var sel = document.getElementById("leadModel");
+        if (!sel) return;
+        var opts = ['<option value="">기종 선택</option>'];
+        MODELS.forEach(function (m) {
+          opts.push('<option value="' + m.id + '">' + modelLabel(m) + '</option>');
+        });
+        opts.push('<option value="etc">기타 / 매장 상담 시 확인</option>');
+        sel.innerHTML = opts.join("");
+        sel.addEventListener("change", function () { fillColorSelect(sel.value); });
+        selectLeadModel("s26u");
+      }
+
       function initLeadForm() {
+        initLeadModel();
         var form = document.getElementById("leadForm");
         form.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -2152,7 +2055,10 @@
           nameEl.style.borderColor = "";
           phoneEl.style.borderColor = "";
 
-          var model = document.getElementById("leadModel").value.trim();
+          var m = modelById(document.getElementById("leadModel").value);
+          var model = m ? modelLabel(m) : "기타 / 상담";
+          var carrier = document.getElementById("leadCarrier").value;
+          var type = document.getElementById("leadType").value;
           var color = document.getElementById("leadColor").value.trim();
           var when = formatVisitWhen(document.getElementById("leadDate").value, document.getElementById("leadTime").value);
           var visit = document.getElementById("leadVisit").value;
@@ -2162,8 +2068,10 @@
             "[든든통신 방문 예약 · 12/09 시세]",
             "성함: " + name,
             "연락처: " + phone,
-            "희망 기종/통신사: " + (model || "-"),
-            "희망 색상: " + (color || "-"),
+            "희망 기종: " + model,
+            "희망 통신사: " + (carrier || "상관없음"),
+            "가입 유형: " + (type || "상관없음"),
+            "희망 색상: " + (color || "미지정"),
             "방문 희망: " + (when || "미지정"),
             "방문 방식: " + visit
           ];
@@ -2420,6 +2328,7 @@
       function openQuote(modelId, carrier) {
         var m = MODELS.filter(function (x) { return x.id === modelId; })[0];
         if (!m) return;
+        selectLeadModel(modelId);
         chat.model = m;
         chat.carrier = carrier || state.carrier;
         chat.type = state.type;
@@ -2477,15 +2386,6 @@
         openQuote(row.dataset.model);
       });
 
-      document.getElementById("compareGrid").addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-carrier]");
-        if (!btn) return;
-        openQuote(btn.dataset.model, btn.dataset.carrier);
-      });
-
-      document.getElementById("cmpModel").addEventListener("change", renderCompare);
-      document.getElementById("cmpType").addEventListener("change", renderCompare);
-
       document.getElementById("chatForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var input = document.getElementById("chatInput");
@@ -2494,16 +2394,9 @@
       });
 
       /* 초기화 */
-      var cmpSel = document.getElementById("cmpModel");
-      cmpSel.innerHTML = MODELS.map(function (m) {
-        return '<option value="' + m.id + '">' + m.name + (m.mem ? " " + m.mem : "") + '</option>';
-      }).join("");
-      cmpSel.value = "s26u";
-
       renderConditions();
       renderCondBrief();
       renderPriceList();
-      renderCompare();
       renderSheetTable();
       drawSheet();
       initSheetExport();

@@ -1025,21 +1025,6 @@
     }
 
     /* ---------- 관리자 화면 ---------- */
-    .admin-link {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 12px;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-sub);
-      font-size: 11.5px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .admin-link:hover { color: var(--accent-text); border-color: var(--accent); }
-
     .admin-modal {
       position: fixed;
       inset: 0;
@@ -1692,8 +1677,7 @@
     <p class="footer-note">
       광주휴대폰성지 든든통신 · 광주광역시 광산구 풍영로 43 1층 · 010-3440-1624<br />
       <a class="footer-verify" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">✅ 사전승낙서(KAIT) 원본 확인하기</a><br />
-      <span id="footerDate">표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.</span><br />
-      <button type="button" class="admin-link" id="adminOpen">🔐 관리자</button>
+      <span id="footerDate">표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.</span>
     </p>
   </div>
 
@@ -1703,7 +1687,7 @@
     <a class="btn btn-primary" href="tel:010-3440-1624">📞 전화</a>
   </div>
 
-  <!-- 🔐 관리자 화면 (푸터의 '관리자' 버튼 또는 #admin 주소로 열림) -->
+  <!-- 🔐 관리자 화면 (주소 끝에 #admin 을 붙여 접속할 때만 열림 · 일반 화면에는 버튼 없음) -->
   <div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="admin-panel">
       <div class="admin-head">
@@ -3499,8 +3483,6 @@
       }
 
       function initAdmin() {
-        var openBtn = $("adminOpen");
-        if (openBtn) openBtn.addEventListener("click", openAdminPanel);
         if ($("adminClose")) $("adminClose").addEventListener("click", closeAdminPanel);
         if ($("adminCancel")) $("adminCancel").addEventListener("click", closeAdminPanel);
         if ($("adminLoginBtn")) $("adminLoginBtn").addEventListener("click", adminLoginSubmit);

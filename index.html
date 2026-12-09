@@ -2081,7 +2081,7 @@
         return m ? m.name : "";
       }
 
-      /* 방문자 수: 관리자 화면(#admin)으로 연 경우와 같은 탭에서 이미 센 경우는 빼고 하루 한 번만 */
+      /* 방문자 수: 관리자 화면(#admin)으로 연 경우와, 같은 탭에서 이미 센 경우는 빼고 기록 */
       function trackVisit() {
         try {
           if (location.hash === "#admin") return;

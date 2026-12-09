@@ -133,6 +133,21 @@
       box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
     }
 
+    .store-badge.verify {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+    .store-badge.verify:hover { background: #f1f5f9; }
+    .store-badge.verify::before {
+      content: "✓";
+      font-size: 11px;
+      color: #059669;
+      font-weight: 900;
+    }
+
     .hero h1 {
       font-size: 25px;
       font-weight: 800;
@@ -981,6 +996,21 @@
       padding: 4px 8px 20px;
       line-height: 1.6;
     }
+
+    .footer-verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 0 10px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -988,7 +1018,7 @@
     <section class="hero">
       <div class="hero-top">
         <span class="store-badge live">12.09 시세 반영</span>
-        <span class="store-badge">사전승낙서 보유 판매점</span>
+        <a class="store-badge verify" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">KAIT 사전승낙 판매점 · 승낙서 확인</a>
         <span class="store-badge">연중무휴 10:00~20:00</span>
       </div>
       <h1>광주휴대폰성지 든든통신</h1>
@@ -1243,6 +1273,7 @@
 
     <p class="footer-note">
       광주휴대폰성지 든든통신 · 광주광역시 광산구 풍영로 43 1층 · 010-3440-1624<br />
+      <a class="footer-verify" href="https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000174213&amp;YN=1" target="_blank" rel="noopener">✅ 사전승낙서(KAIT) 원본 확인하기</a><br />
       표시된 시세는 2026년 12월 9일 기준이며 매일 변동됩니다. 정확한 조건은 카카오채널·전화로 확인해 주세요.
     </p>
   </div>

@@ -1934,7 +1934,9 @@
         fetch(API_URL + "?t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.json(); })
           .then(function (res) {
-            if (res && res.ok && res.data && applyData(res.data)) {
+            if (!res || !res.ok || !res.data) return;
+            if (res.data.updatedAt && res.data.updatedAt === LAST_SAVED) return;
+            if (applyData(res.data)) {
               LAST_SAVED = res.data.updatedAt || "";
               renderAll();
             }
@@ -3338,6 +3340,10 @@
       greet();
       initAdmin();
       loadRemote();
+      /* 1분마다 최신 시세 확인 (화면을 보고 있을 때만) */
+      setInterval(function () {
+        if (document.visibilityState === "visible") loadRemote();
+      }, 60000);
     })();
   </script>
 </body>

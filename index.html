@@ -409,7 +409,7 @@
     .price-row.ask { background: var(--surface-2); }
 
     .pr-main { min-width: 0; flex: 1; }
-    .pr-model { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .pr-model { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
     .pr-model em {
       font-style: normal;
       font-size: 11px;
@@ -421,25 +421,38 @@
       margin-left: 4px;
       vertical-align: 1px;
     }
-    .pr-alt { display: block; font-size: 11.5px; color: var(--text-sub); margin-top: 3px; }
+    .pr-alt { display: block; font-size: 12px; color: var(--text-sub); margin-top: 3px; }
 
     .pr-right { flex: 0 0 auto; text-align: right; }
     .pr-amount {
       display: block;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
-    .pr-amount i { font-style: normal; font-size: 12px; font-weight: 700; margin-left: 1px; }
-    .pr-tag { display: block; font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin-top: 2px; }
+    .pr-amount i { font-style: normal; font-size: 15px; font-weight: 800; margin-left: 2px; }
+    .pr-tag { display: block; font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin-top: 3px; }
+
+    .pr-payback {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      background: var(--success);
+      border-radius: 6px;
+      padding: 3px 6px;
+      margin-right: 6px;
+      vertical-align: 3px;
+    }
 
     .price-row.cash .pr-amount { color: var(--text); }
     .price-row.payback .pr-amount { color: var(--success); }
     .price-row.payback .pr-tag { color: var(--success); }
     .price-row.zero .pr-amount { color: var(--accent); }
-    .price-row.soldout .pr-amount { font-size: 15.5px; color: var(--text-sub); }
-    .price-row.ask .pr-amount { font-size: 15.5px; color: var(--text-sub); }
+    .price-row.soldout .pr-amount { font-size: 19px; color: var(--text-sub); }
+    .price-row.ask .pr-amount { font-size: 19px; color: var(--text-sub); }
 
     .fine-print {
       font-size: 11.5px;
@@ -449,6 +462,53 @@
       padding-top: 12px;
       border-top: 1px dashed var(--border);
     }
+
+    /* 전 통신사 한눈에 */
+    .sheet-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .sheet-wrap canvas { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .sheet-actions { display: grid; gap: 8px; margin-top: 12px; }
+    @media (min-width: 560px) { .sheet-actions { grid-template-columns: 1fr 1fr; } }
+
+    .sheet-table { margin-top: 12px; }
+    .sheet-table summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-text);
+      padding: 6px 0;
+      list-style: none;
+    }
+    .sheet-table summary::-webkit-details-marker { display: none; }
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table.allsheet { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 12.5px; }
+    table.allsheet th,
+    table.allsheet td { padding: 9px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    table.allsheet th:first-child,
+    table.allsheet td:first-child { text-align: left; }
+    table.allsheet thead th {
+      background: var(--surface-2);
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+    }
+    table.allsheet tbody tr:last-child td { border-bottom: none; }
+    table.allsheet td.mdl { font-weight: 800; }
+    table.allsheet td .pb { color: var(--success); font-weight: 800; }
+    table.allsheet td .so { color: var(--text-sub); }
+    table.allsheet td .na { color: var(--text-sub); opacity: 0.5; }
     .fine-print li { list-style: none; position: relative; padding-left: 10px; margin-bottom: 3px; }
     .fine-print li::before { content: "·"; position: absolute; left: 0; }
     .fine-print strong { color: var(--text); }
@@ -1046,6 +1106,7 @@
 
     <nav class="quick-nav" aria-label="페이지 바로가기">
       <a href="#price">오늘 시세표</a>
+      <a href="#sheet">전체 시세 한눈에</a>
       <a href="#bot">30초 자동 견적</a>
       <a href="#cond">개통 조건</a>
       <a href="#compare">통신사 비교</a>
@@ -1095,6 +1156,38 @@
         </div>
         <a class="btn btn-kakao" href="https://pf.kakao.com/_RWkAX/112226066" target="_blank" rel="noopener">채널 추가</a>
       </div>
+    </section>
+
+    <section class="section" id="sheet">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">한 장으로 보는 전체 시세</p>
+          <h2 class="section-title">전 통신사 한눈에</h2>
+          <p class="section-sub">SKT·KT·LG U+ 번이/기변을 한 표로 정리했습니다. 이미지로 저장해 카톡·당근에 그대로 올리셔도 됩니다.</p>
+        </div>
+        <span class="date-chip">2026.12.09</span>
+      </div>
+
+      <div class="sheet-wrap">
+        <canvas id="sheetCanvas" role="img" aria-label="SKT·KT·LG U+ 전 기종 시세표 이미지"></canvas>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-primary" id="saveSheet">🖼 시세표 이미지 저장 (PNG)</button>
+        <a class="btn btn-secondary" id="openSheet" href="#" target="_blank" rel="noopener">🔎 이미지 새 창에서 보기</a>
+      </div>
+
+      <details class="sheet-table">
+        <summary>표로 크게 보기 (기종 · 통신사 · 번이/기변)</summary>
+        <div class="table-scroll">
+          <table class="allsheet" id="allSheetTable"></table>
+        </div>
+      </details>
+
+      <p class="fine-print">
+        · 이미지의 금액은 12/9 시세표 현금완납가(만원)이고, 마이너스는 페이백(기기값 0원 + 현금 지급)입니다.<br />
+        · 요금제·부가서비스 유지 조건은 아래 '개통 조건'에서 확인하세요.
+      </p>
     </section>
 
     <section class="section" id="bot">
@@ -1435,7 +1528,7 @@
       function priceView(v) {
         if (v === "soldout") return { cls: "soldout", big: "소진", unit: "", tag: "재고 소진", kind: "soldout" };
         if (v === null || v === undefined) return { cls: "ask", big: "문의", unit: "", tag: "카톡 확인", kind: "ask" };
-        if (v < 0) return { cls: "payback", big: manText(v), unit: "원", tag: "페이백", kind: "payback" };
+        if (v < 0) return { cls: "payback", big: manText(v), unit: "원", tag: "현금 지급", kind: "payback", prefix: "페이백" };
         if (v === 0) return { cls: "zero", big: "0", unit: "원", tag: "현금완납", kind: "zero" };
         return { cls: "cash", big: manText(v), unit: "원", tag: "현금완납", kind: "cash" };
       }
@@ -1443,7 +1536,7 @@
       function priceShort(v) {
         if (v === "soldout") return "소진";
         if (v === null || v === undefined) return "문의";
-        if (v < 0) return manText(v) + "원 페이백";
+        if (v < 0) return "페이백 " + manText(v) + "원";
         if (v === 0) return "0원";
         return manText(v) + "원";
       }
@@ -1517,7 +1610,7 @@
               (alt ? '<span class="pr-alt">' + alt + '</span>' : '') +
             '</span>' +
             '<span class="pr-right">' +
-              '<span class="pr-amount">' + pv.big + (pv.unit ? '<i>' + pv.unit + '</i>' : '') + '</span>' +
+              '<span class="pr-amount">' + (pv.prefix ? '<span class="pr-payback">' + pv.prefix + '</span>' : '') + pv.big + (pv.unit ? '<i>' + pv.unit + '</i>' : '') + '</span>' +
               '<span class="pr-tag">' + pv.tag + '</span>' +
             '</span>' +
           '</button>';
@@ -1602,7 +1695,7 @@
           if (!r.q.available) {
             deviceBlock = '<div class="cmp-device muted">' + r.pv.big + '<small>' + r.pv.tag + '</small></div>';
           } else if (r.q.raw < 0) {
-            deviceBlock = '<div class="cmp-device payback">' + r.pv.big + r.pv.unit + '<small>페이백</small></div>';
+            deviceBlock = '<div class="cmp-device payback"><span class="pr-payback">페이백</span>' + r.pv.big + r.pv.unit + '</div>';
           } else {
             deviceBlock = '<div class="cmp-device">' + r.pv.big + r.pv.unit + '<small>현금완납</small></div>';
           }
@@ -1785,7 +1878,7 @@
         }
 
         var deviceTxt = q.available
-          ? (q.raw < 0 ? manText(q.raw) + "원 페이백 (기기값 0원 + 현금 지급)" : (q.raw === 0 ? "0원 (기기값 없음)" : manText(q.raw) + "원 현금완납"))
+          ? (q.raw < 0 ? "페이백 " + manText(q.raw) + "원 (기기값 0원 + 현금 지급)" : (q.raw === 0 ? "0원 (기기값 없음)" : manText(q.raw) + "원 현금완납"))
           : pv.tag;
 
         var html =
@@ -2080,6 +2173,225 @@
         });
       }
 
+      /* ---------- 전 통신사 한눈에 ---------- */
+      var SHEET_COLS = [
+        { carrier: "SKT", key: "mv", label: "SKT 번이" },
+        { carrier: "SKT", key: "ch", label: "SKT 기변" },
+        { carrier: "KT", key: "mv", label: "KT 번이" },
+        { carrier: "KT", key: "ch", label: "KT 기변" },
+        { carrier: "LG", key: "mv", label: "LG U+ 번이" },
+        { carrier: "LG", key: "ch", label: "LG U+ 기변" }
+      ];
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawSheet() {
+        var cv = document.getElementById("sheetCanvas");
+        if (!cv || !cv.getContext) return;
+        var W = 1240;
+        var padX = 46;
+        var headH = 58;
+        var rowH = 60;
+        var tableTop = 170;
+        var footH = 250;
+        var H = tableTop + headH + MODELS.length * rowH + footH;
+        cv.width = W;
+        cv.height = H;
+        var ctx = cv.getContext("2d");
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, W, 150);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 44px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.fillText("든든통신 12월 9일 시세표", padX, 62);
+
+        ctx.fillStyle = "#c7d2fe";
+        ctx.font = "500 21px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.fillText("광주휴대폰성지 든든통신 · 현금완납가(만원) · 마이너스는 페이백", padX, 110);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 26px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.fillText("010-3440-1624", W - padX, 60);
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "500 19px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.fillText("연중무휴 10:00~20:00", W - padX, 104);
+
+        var modelW = 300;
+        var colW = (W - padX * 2 - modelW) / SHEET_COLS.length;
+
+        ctx.fillStyle = "#eef2f8";
+        ctx.fillRect(padX - 10, tableTop, W - (padX - 10) * 2, headH);
+        ctx.fillStyle = "#5b6475";
+        ctx.font = "800 19px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("기종", padX, tableTop + headH / 2);
+        ctx.textAlign = "center";
+        SHEET_COLS.forEach(function (c, i) {
+          ctx.fillText(c.label, padX + modelW + colW * i + colW / 2, tableTop + headH / 2);
+        });
+
+        MODELS.forEach(function (m, row) {
+          var y = tableTop + headH + row * rowH;
+          if (row % 2 === 1) {
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(padX - 10, y, W - (padX - 10) * 2, rowH);
+          }
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#111827";
+          ctx.font = "800 23px 'Pretendard','Malgun Gothic',sans-serif";
+          ctx.fillText(m.name, padX, y + rowH / 2 - (m.mem ? 7 : 0));
+          if (m.mem) {
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "700 15px 'Pretendard','Malgun Gothic',sans-serif";
+            ctx.fillText(m.mem, padX, y + rowH / 2 + 15);
+          }
+
+          SHEET_COLS.forEach(function (c, i) {
+            var v = PRICES[m.id][c.carrier][c.key];
+            var cx = padX + modelW + colW * i + colW / 2;
+            ctx.textAlign = "center";
+            if (v === null || v === undefined) {
+              ctx.fillStyle = "#cbd5e1";
+              ctx.font = "700 20px 'Pretendard','Malgun Gothic',sans-serif";
+              ctx.fillText("—", cx, y + rowH / 2);
+            } else if (v === "soldout") {
+              ctx.fillStyle = "#94a3b8";
+              ctx.font = "800 20px 'Pretendard','Malgun Gothic',sans-serif";
+              ctx.fillText("소진", cx, y + rowH / 2);
+            } else if (v < 0) {
+              ctx.font = "900 24px 'Pretendard','Malgun Gothic',sans-serif";
+              var numTxt = manText(v) + "원";
+              var numW = ctx.measureText(numTxt).width;
+              ctx.font = "900 15px 'Pretendard','Malgun Gothic',sans-serif";
+              var preW = ctx.measureText("페이백 ").width;
+              var startX = cx - (numW + preW) / 2;
+              ctx.textAlign = "left";
+              ctx.fillStyle = "#059669";
+              ctx.fillText("페이백 ", startX, y + rowH / 2 + 1);
+              ctx.font = "900 24px 'Pretendard','Malgun Gothic',sans-serif";
+              ctx.fillText(numTxt, startX + preW, y + rowH / 2);
+            } else {
+              ctx.fillStyle = v === 0 ? "#2563eb" : "#111827";
+              ctx.font = "900 24px 'Pretendard','Malgun Gothic',sans-serif";
+              ctx.fillText(v === 0 ? "0원" : manText(v) + "원", cx, y + rowH / 2);
+            }
+          });
+        });
+
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (var r = 0; r <= MODELS.length; r++) {
+          var ly = tableTop + headH + r * rowH + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(padX - 10, ly);
+          ctx.lineTo(W - padX + 10, ly);
+          ctx.stroke();
+        }
+
+        var boxY = tableTop + headH + MODELS.length * rowH + 18;
+        var boxH = H - boxY - 26;
+        ctx.fillStyle = "#f4f6fa";
+        roundRect(ctx, padX - 10, boxY, W - (padX - 10) * 2, boxH, 14);
+        ctx.fill();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#334155";
+        ctx.font = "700 17px 'Pretendard','Malgun Gothic',sans-serif";
+        [
+          "조건 · SKT 우주패스 109,000원 6개월 + 마이스마트콜3 3,500원(2개월)·파손보험(2개월)·우주패스 0원(4개월)",
+          "　　　 KT 유튜브 120,000원(번이)/110,000원(기변) 6개월 + 파손보험·필수팩 9,900원·티빙구독 9,500원(4개월)",
+          "　　　 LG U+ 티빙 115,000원 6개월 + 브이컬 15,400원·교보문고 sam+구글원 16,500원·폰교체패스(3개월)"
+        ].forEach(function (t, i) {
+          ctx.fillText(t, padX + 6, boxY + 36 + i * 29);
+        });
+
+        ctx.fillStyle = "#5b6475";
+        ctx.font = "600 15px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.fillText("요금제·부가서비스 요금은 별도 청구 · 표에 없는 기종·조합은 카톡 문의 · 2026.12.09 기준(매일 변동)", padX + 6, boxY + 36 + 3 * 29);
+
+        ctx.fillStyle = "#1d4ed8";
+        ctx.font = "900 17px 'Pretendard','Malgun Gothic',sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("카카오채널 pf.kakao.com/_RWkAX", W - padX - 8, boxY + boxH - 22);
+        ctx.textAlign = "left";
+      }
+
+      function renderSheetTable() {
+        var t = document.getElementById("allSheetTable");
+        if (!t) return;
+        var head = "<thead><tr><th>기종</th>" + SHEET_COLS.map(function (c) {
+          return "<th>" + c.label + "</th>";
+        }).join("") + "</tr></thead>";
+        var body = "<tbody>" + MODELS.map(function (m) {
+          var cells = SHEET_COLS.map(function (c) {
+            var v = PRICES[m.id][c.carrier][c.key];
+            if (v === null || v === undefined) return '<td><span class="na">—</span></td>';
+            if (v === "soldout") return '<td><span class="so">소진</span></td>';
+            if (v < 0) return '<td><span class="pb">페이백 ' + manText(v) + '원</span></td>';
+            return "<td>" + (v === 0 ? "0원" : manText(v) + "원") + "</td>";
+          }).join("");
+          return '<tr><td class="mdl">' + m.name + (m.mem ? " " + m.mem : "") + "</td>" + cells + "</tr>";
+        }).join("") + "</tbody>";
+        t.innerHTML = head + body;
+      }
+
+      function initSheetExport() {
+        var cv = document.getElementById("sheetCanvas");
+        var saveBtn = document.getElementById("saveSheet");
+        var openLink = document.getElementById("openSheet");
+        if (!cv || !saveBtn) return;
+        var fileName = "든든통신_시세표_2026-12-09.png";
+
+        function makeBlob(cb) {
+          if (cv.toBlob) cv.toBlob(cb, "image/png");
+          else cb(null);
+        }
+
+        makeBlob(function (blob) {
+          if (!blob || !openLink) return;
+          try { openLink.href = URL.createObjectURL(blob); } catch (e) { /* 무시 */ }
+        });
+
+        saveBtn.addEventListener("click", function () {
+          makeBlob(function (blob) {
+            var href;
+            try {
+              href = blob ? URL.createObjectURL(blob) : cv.toDataURL("image/png");
+            } catch (e) {
+              href = cv.toDataURL("image/png");
+            }
+            var a = document.createElement("a");
+            a.href = href;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            if (blob) setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
+            saveBtn.textContent = "저장되었습니다 ✓";
+            setTimeout(function () { saveBtn.textContent = "🖼 시세표 이미지 저장 (PNG)"; }, 2500);
+          });
+        });
+      }
+
       /* ---------- 공개 API & 이벤트 ---------- */
       function openQuote(modelId, carrier) {
         var m = MODELS.filter(function (x) { return x.id === modelId; })[0];
@@ -2168,6 +2480,9 @@
       renderCondBrief();
       renderPriceList();
       renderCompare();
+      renderSheetTable();
+      drawSheet();
+      initSheetExport();
       initLeadForm();
       renderFaq();
       greet();
